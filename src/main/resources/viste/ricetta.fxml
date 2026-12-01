@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.RicettaController">
+
+   <children>
+
+      <Label layoutX="14.0" styleClass="label-principale" stylesheets="@style.css" text="Benvenuto nel tuo ricettario!" />
+
+      <HBox layoutX="3.0" layoutY="27.0" prefHeight="232.0" prefWidth="1188.0" styleClass="hbox_stile" stylesheets="@style.css">
+
+         <padding>
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+         </padding>
+
+         <children>
+
+            <VBox prefHeight="145.0" prefWidth="1170.0" spacing="10.0">
+
+               <!-- PRIMA RIGA: FILTRI -->
+
+               <HBox alignment="CENTER_LEFT" prefHeight="66.0" prefWidth="1170.0" spacing="10.0">
+
+                  <children>
+
+                     <VBox prefHeight="74.0" prefWidth="279.0" spacing="8.0">
+
+                        <children>
+
+                           <Label styleClass="label-secondaria" stylesheets="@style.css" text="Cerca ricetta per nome o ingrediente" />
+
+                           <TextField fx:id="textFieldNomeRicetta" maxHeight="34.0" prefHeight="34.0" prefWidth="231.0" promptText="Inserisci il nome della ricetta" />
+
+                        </children>
+                     </VBox>
+
+                     <Button fx:id="bottoneCercaNome" mnemonicParsing="false" prefHeight="30.0" prefWidth="56.0" styleClass="bottone-principale" stylesheets="@style.css" text="Cerca">
+                        <HBox.margin>
+                           <Insets top="35.0" />
+                        </HBox.margin></Button>
+
+                     <Separator opacity="0.0" orientation="VERTICAL" prefHeight="74.0" prefWidth="55.0" />
+
+                     <VBox prefWidth="206.0" spacing="8.0">
+
+                        <children>
+
+                           <Label styleClass="label-secondaria" stylesheets="@style.css" text="Cerca per categoria pasto" />
+                           <Separator opacity="0.0" prefWidth="200.0" />
+
+                           <ComboBox fx:id="comboBoxCategoria" prefHeight="23.0" prefWidth="173.0" promptText="Seleziona Categoria" style="-fx-cursor: hand;" />
+
+                        </children>
+                     </VBox>
+
+                     <Separator opacity="0.0" orientation="VERTICAL" prefHeight="74.0" prefWidth="24.0" />
+
+                     <VBox prefHeight="66.0" prefWidth="179.0" spacing="8.0">
+
+                        <children>
+
+                           <Label styleClass="label-secondaria" stylesheets="@style.css" text="Cerca per difficolta'" />
+                           <Separator opacity="0.0" prefWidth="200.0" />
+
+                           <ComboBox fx:id="comboBoxDifficolta" prefHeight="23.0" prefWidth="173.0" promptText="Seleziona Difficolta'" style="-fx-cursor: hand;" />
+
+                        </children>
+                     </VBox>
+                     <Separator opacity="0.0" orientation="VERTICAL" prefHeight="74.0" prefWidth="28.0" />
+                     <VBox prefHeight="72.0" prefWidth="178.0">
+                        <children>
+                           <Label styleClass="label-secondaria" stylesheets="@style.css" text="Escludi allergene" />
+                           <Separator opacity="0.0" prefHeight="10.0" prefWidth="178.0" />
+                           <Separator opacity="0.0" prefHeight="7.0" prefWidth="178.0" />
+                           <ComboBox fx:id="comboBoxAllergene" prefHeight="23.0" prefWidth="173.0" promptText="Seleziona Allergene" />
+                        </children>
+                     </VBox>
+
+                  </children>
+               </HBox>
+
+               <!-- SEPARATORE ORIZZONTALE -->
+
+               <Separator opacity="0.0" prefHeight="8.0" prefWidth="1154.0" />
+
+               <!-- SECONDA RIGA: FILTRO CALORIE -->
+
+               <HBox alignment="CENTER_LEFT" prefHeight="46.0" prefWidth="1007.0" spacing="15.0">
+
+                  <children>
+                     <VBox prefHeight="86.0" prefWidth="534.0">
+                        <children>
+      
+                                 <Label alignment="TOP_LEFT" styleClass="label-secondaria" stylesheets="@style.css" text="Filtra per calorie:" />
+                           <Slider fx:id="sliderCalorie" majorTickUnit="250.0" max="1000.0" prefHeight="38.0" prefWidth="534.0" showTickLabels="true" showTickMarks="true" style="-fx-cursor: hand;" />
+                        </children>
+                     </VBox>
+                     <Separator opacity="0.0" orientation="VERTICAL" prefHeight="63.0" prefWidth="60.0" />
+                     <VBox>
+                        <children>
+                           <Label alignment="TOP_LEFT" styleClass="label-secondaria" stylesheets="@style.css" text="Tempo di preparazione" />
+                           <Slider fx:id="sliderTempo" majorTickUnit="60.0" max="180.0" prefHeight="38.0" prefWidth="464.0" showTickLabels="true" showTickMarks="true" style="-fx-cursor: hand;" />
+                        </children>
+                     </VBox>
+
+                  </children>
+               </HBox>
+               <Button mnemonicParsing="false" styleClass="bottone-principale" stylesheets="@style.css" text="Reset filtri" textAlignment="RIGHT">
+                  <VBox.margin>
+                     <Insets left="1060.0" />
+                  </VBox.margin>
+               </Button>
+
+            </VBox>
+
+         </children>
+      </HBox>
+      <Label layoutX="14.0" layoutY="275.0" styleClass="label-principale" stylesheets="@style.css" text="Gestsci le tue ricette!" />
+      <HBox layoutX="2.0" layoutY="311.0" prefHeight="274.0" prefWidth="1194.0" styleClass="hbox_stile" stylesheets="@style.css">
+         <children>
+            <TableView fx:id="tableViewRicette" prefHeight="197.0" prefWidth="1123.0">
+              <columns>
+                <TableColumn fx:id="colonnaNome" prefWidth="168.80001240968704" text="Nome ricetta" />
+                <TableColumn fx:id="colonnaCategoria" prefWidth="117.60000610351562" text="Categoria" />
+                  <TableColumn fx:id="colonnaDifficolta" prefWidth="110.4000244140625" text="Difficolta'" />
+                  <TableColumn fx:id="colonnaTempoTotale" prefWidth="108.0" text="Tempo totale" />
+                  <TableColumn fx:id="colonnaCalorieTotali" prefWidth="128.0" text="Calorie totali" />
+                  <TableColumn fx:id="colonnaValutazione" prefWidth="115.2000732421875" text="Valutazione" />
+                  <TableColumn fx:id="coonnaAllergeni" prefWidth="135.20001220703125" text="Allergeni" />
+                  <TableColumn fx:id="colonnaApriRicetta" prefWidth="96.79998779296875" text="Apri Ricetta" />
+                  <TableColumn fx:id="colonnaModificaRicetta" prefWidth="74.40008544921875" text="Modifica" />
+                  <TableColumn fx:id="colonnaEliminaRicetta" prefWidth="71.2000732421875" text="Elimina" />
+              </columns>
+            </TableView>
+         </children>
+      </HBox>
+      <Button fx:id="bottoneAggiungiRicetta" layoutX="209.0" layoutY="274.0" mnemonicParsing="false" onAction="#aggiungiRicettaAction" styleClass="bottone-principale" stylesheets="@style.css" text="Aggiungi ricetta" />
+
+   </children>
+
+</AnchorPane>

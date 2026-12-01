@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import solochef.domain.Ingrediente;
 import solochef.domain.ProfiloUtente;
+import solochef.domain.RicettaBase;
 import solochef.view.ViewDispatcher;
 import solochef.view.ViewException;
 
@@ -26,6 +27,7 @@ public class LayoutController implements DataInitializable<ProfiloUtente> {
 
    private ProfiloUtente profiloUtente;
    private Ingrediente ingrediente;
+   private RicettaBase ricetta;
 
     @Override
     public void initializeData(ProfiloUtente profiloUtente) {
@@ -50,5 +52,9 @@ public class LayoutController implements DataInitializable<ProfiloUtente> {
     private void ingredientiAction(){
         ViewDispatcher.getInstance().renderView("ingrediente",ingrediente);
 
+    }
+    @FXML
+    private void ricettarioAction(){
+        ViewDispatcher.getInstance().renderView("ricetta",ricetta);
     }
 }

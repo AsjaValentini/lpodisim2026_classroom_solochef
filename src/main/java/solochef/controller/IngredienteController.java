@@ -8,17 +8,15 @@ import javafx.scene.control.*;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import solochef.domain.Ingrediente;
-import solochef.domain.ProfiloUtente;
-
 import javafx.event.ActionEvent;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
-import solochef.enumerazioni.TipoDiDieta;
+import solochef.exception.IngredienteException;
 import solochef.service.IngredienteService;
+import solochef.util.MenuFiltroGenerale;
+import solochef.util.TabellaUtil;
 import solochef.view.ViewDispatcher;
 import solochef.service.SoloChefServiceFactory;
-
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -30,84 +28,58 @@ public class IngredienteController implements Initializable, DataInitializable<I
 
     @FXML
     private Button bottoneAggiungiIngrediente;
-
     @FXML
     private Button bottoneCercaIngrediente;
-
     @FXML
     private Button bottoneResetFiltri;
-
     @FXML
     private MenuButton bottoneCategoria;
     @FXML
     private MenuButton bottoneAllergeni;
-
-
     @FXML
     private TextField ricercaIngredientiNome;
-
     @FXML
     private TableView<Ingrediente> tabellaIngredienti;
-
     @FXML
     private TableColumn<Ingrediente, String> colonnaNomeIngrediente;
-
     @FXML
     private TableColumn<Ingrediente, String> colonnaUnitaDiMisura;
-
     @FXML
     private TableColumn<Ingrediente, Double> colonnaCalorie;
-
     @FXML
     private TableColumn<Ingrediente, CategoriaMerceologica> colonnaCategoriaMerceologica;
-
     @FXML
     private TableColumn<Ingrediente, Allergene> colonnaAllergene;
+    @FXML
+    private TableColumn<Ingrediente, Button> colonnaElimina;
+    @FXML
+    private TableColumn<Ingrediente, Button> colonnaModifica;
 
 
     private ObservableList<Ingrediente> listaIngredienti = FXCollections.observableArrayList();
-
     private IngredienteService ingredienteService;
     private List<CategoriaMerceologica> categorieSelezionate = new ArrayList<>();
     private List<Allergene> allergeniSelezionati = new ArrayList<>();
-    private List<Ingrediente> tuttiGliIngredienti = new ArrayList<>();
+    private Ingrediente ingrediente;
+
 
     @FXML
-    void aggiungiIngrediente(ActionEvent event) {
-        ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", null);
-
-    }
+    void aggiungiIngrediente(ActionEvent event) {ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", ingrediente);}
 
     @FXML
     void cercaIngrediente(ActionEvent event) {
         filtraIngredienti();
     }
 
-
     @FXML
     void resetDeiFiltri(ActionEvent event) {
 
         // Svuota la ricerca per nome
         ricercaIngredientiNome.clear();
-        // Svuota le categorie selezionate
-        categorieSelezionate.clear();
-        // Svuota gli allergeni selezionati
-        allergeniSelezionati.clear();
-
-        //Deselezioniamo le checkbox selezionate per gli allergeni
-        for (MenuItem allergeni : bottoneAllergeni.getItems()) {
-            CustomMenuItem allergeniScelti = (CustomMenuItem) allergeni;
-            CheckBox checkBoxAllergeni = (CheckBox) allergeniScelti.getContent();
-            checkBoxAllergeni.setSelected(false);
-        }
-
-        //Deselezioniamo le checkbox selezionate per le categorie
-        for (MenuItem categoria : bottoneCategoria.getItems()) {
-            CustomMenuItem categorieScelte = (CustomMenuItem) categoria;
-            CheckBox checkBoxCategorie = (CheckBox) categorieScelte.getContent();
-            checkBoxCategorie.setSelected(false);
-        }
-        // Aggiorna la tabella così mostrerà di nuovo tutti gli ingredienti
+        //Deseleziona le checkbox selezionate per gli allergeni
+        MenuFiltroGenerale.deselezionaTutti(bottoneAllergeni, allergeniSelezionati);
+        MenuFiltroGenerale.deselezionaTutti(bottoneCategoria, categorieSelezionate);
+        // La tabella mostrerà di nuovo tutti gli ingredienti
         filtraIngredienti();
     }
 
@@ -124,73 +96,46 @@ public class IngredienteController implements Initializable, DataInitializable<I
         colonnaCalorie.setCellValueFactory(new PropertyValueFactory<>("caloriePerUnita"));
         colonnaCategoriaMerceologica.setCellValueFactory(new PropertyValueFactory<>("categoriaMerceologica"));
         colonnaAllergene.setCellValueFactory(new PropertyValueFactory<>("allergene"));
-
-
-        //Metodo per popolare il MenuButton e gestione del filtro per quanto riguarda gli allergeni
-        for (Allergene allergene : Allergene.values()) {
-
-            CheckBox checkBox = new CheckBox(allergene.name());
-            CustomMenuItem item = new CustomMenuItem(checkBox);
-            item.setHideOnClick(false);
-            checkBox.setOnAction(event -> {
-                if (checkBox.isSelected()) {
-                    allergeniSelezionati.add(allergene);
-                } else {
-                    allergeniSelezionati.remove(allergene);
+        TabellaUtil.configuraColonnaElimina(colonnaElimina, ingrediente -> {
+                    try {
+                        ingredienteService.rimuoviIngrediente(ingrediente.getId());
+                        listaIngredienti.remove(ingrediente);
+                    } catch (IngredienteException e) {
+                        e.printStackTrace();
+                    }
                 }
-                filtraIngredienti();
-            });
+        );
+        TabellaUtil.configuraColonnaModifica(colonnaModifica, ingrediente -> {
+            try {
+                ingredienteService.modificaIngrediente((ingrediente));
+            } catch (IngredienteException e) {
+                e.printStackTrace();
+            }
+        });
 
-            bottoneAllergeni.getItems().add(item);
-        }
 
-        //Metodo per popolare il MenuButton e gestione del filtro per quanto riguarda le categorie
-        for (CategoriaMerceologica categoria : CategoriaMerceologica.values()) {
-            CheckBox checkBox = new CheckBox(categoria.name());
-            CustomMenuItem item = new CustomMenuItem(checkBox);
-            item.setHideOnClick(false);
-            checkBox.setOnAction(event -> {
-                if (checkBox.isSelected()) {
-                    categorieSelezionate.add(categoria);
-                } else {
-                    categorieSelezionate.remove(categoria);
-                }
-                filtraIngredienti();
-            });
-
-            bottoneCategoria.getItems().add(item);
-        }
+        MenuFiltroGenerale.popolaMenu(bottoneAllergeni, Allergene.values(), allergeniSelezionati, () -> filtraIngredienti());
+        MenuFiltroGenerale.popolaMenu(bottoneCategoria, CategoriaMerceologica.values(), categorieSelezionate, () -> filtraIngredienti());
 
 
     }
 
-    /*Metodo per filtrare gli ingredienti singolarmente per nome categoria e allergene o anche tutti e tre insieme
-     verranno mostrati i relativi risultati per il nome ,per la categoria scelta e per gli ingredienti che non hanno l'allergene scelto
-     */
+
+
     private void filtraIngredienti() {
 
-
-            String nome = ricercaIngredientiNome.getText();
-
-            List<Ingrediente> risultati = ingredienteService.applicaFiltri(
-                    nome,
-                    new HashSet<>(categorieSelezionate),
-                    new HashSet<>(allergeniSelezionati)
-            );
-
-            listaIngredienti.setAll(risultati);
-        }
-
+        String nome = ricercaIngredientiNome.getText();
+        List<Ingrediente> risultati = ingredienteService.applicaFiltri(nome, new HashSet<>(categorieSelezionate), new HashSet<>(allergeniSelezionati));
+        listaIngredienti.setAll(risultati);
+    }
 
 
     @Override
     public void initializeData(Ingrediente ingrediente) {
-        tuttiGliIngredienti = ingredienteService.getIngredienti();
-        listaIngredienti.setAll(tuttiGliIngredienti);
-
-        }
-
+        listaIngredienti.setAll(ingredienteService.getIngredienti());
     }
+
+}
 
 
 

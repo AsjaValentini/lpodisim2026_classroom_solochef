@@ -14,14 +14,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.IngredienteController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.IngredienteController">
    <children>
       <Label layoutX="14.0" layoutY="14.0" text="Cerca e filtra qui i tuoi ingredienti" textFill="#873b59">
          <font>
             <Font name="System Bold Italic" size="18.0" />
          </font>
       </Label>
-      <HBox layoutX="10.0" layoutY="59.0" prefHeight="90.0" prefWidth="938.0" style="-fx-background-color: white; -fx-border-color: #f5c4d5; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15; -fx-padding: 15;">
+      <HBox layoutX="10.0" layoutY="59.0" prefHeight="95.0" prefWidth="1181.0" style="-fx-background-color: white; -fx-border-color: #f5c4d5; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15; -fx-padding: 15;">
          <children>
             <VBox prefHeight="100.0" prefWidth="231.0">
                <children>
@@ -84,28 +84,28 @@
             </Button>
          </children>
       </HBox>
-      <HBox layoutX="6.0" layoutY="208.0" prefHeight="277.0" prefWidth="938.0" style="-fx-background-color: white; -fx-border-color: #f5c4d5; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15; -fx-padding: 15;">
+      <HBox layoutX="8.0" layoutY="254.0" prefHeight="278.0" prefWidth="1182.0" style="-fx-background-color: white; -fx-border-color: #f5c4d5; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15; -fx-padding: 15;">
          <children>
-            <TableView fx:id="tabellaIngredienti" prefHeight="263.0" prefWidth="922.0" stylesheets="@style.css">
+            <TableView fx:id="tabellaIngredienti" prefHeight="245.0" prefWidth="1158.0" stylesheets="@style.css">
               <columns>
                 <TableColumn fx:id="colonnaNomeIngrediente" prefWidth="123.2000053524971" text="Nome Ingrediente" />
                 <TableColumn fx:id="colonnaUnitaDiMisura" minWidth="7.20001220703125" prefWidth="128.80003356933594" text="Unità di misura" />
                   <TableColumn fx:id="colonnaCalorie" minWidth="7.20001220703125" prefWidth="144.00001525878906" text="Calorie per 100 gr" />
                   <TableColumn fx:id="colonnaCategoriaMerceologica" minWidth="7.20001220703125" prefWidth="188.0" text="Categoria Merceologica" />
                   <TableColumn fx:id="colonnaAllergene" minWidth="7.20001220703125" prefWidth="132.79998779296875" text="Allergene" />
-                  <TableColumn minWidth="7.20001220703125" prefWidth="102.4000244140625" text="Modifica" />
-                  <TableColumn minWidth="7.20001220703125" prefWidth="75.199951171875" text="Elimina" />
+                  <TableColumn fx:id="colonnaModifica" minWidth="7.20001220703125" prefWidth="102.4000244140625" text="Modifica" />
+                  <TableColumn fx:id="colonnaElimina" minWidth="7.20001220703125" prefWidth="75.199951171875" text="Elimina" />
               </columns>
             </TableView>
          </children>
       </HBox>
       <Separator layoutX="4.0" layoutY="149.0" opacity="0.0" prefHeight="26.0" prefWidth="938.0" />
-      <Label layoutX="14.0" layoutY="175.0" text="Gestisci qui i tuoi ingredienti " textFill="#873b59">
+      <Label layoutX="10.0" layoutY="204.0" text="Gestisci qui i tuoi ingredienti " textFill="#873b59">
          <font>
             <Font name="System Bold Italic" size="18.0" />
          </font>
       </Label>
-      <Button fx:id="bottoneAggiungiIngrediente" layoutX="283.0" layoutY="174.0" mnemonicParsing="false" onAction="#aggiungiIngrediente" styleClass="bottone-principale" stylesheets="@style.css" text="Aggiungi ingrediente">
+      <Button fx:id="bottoneAggiungiIngrediente" layoutX="286.0" layoutY="203.0" mnemonicParsing="false" onAction="#aggiungiIngrediente" styleClass="bottone-principale" stylesheets="@style.css" text="Aggiungi ingrediente">
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor></Button>

@@ -14,24 +14,26 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="950.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.AggiungiIngredienteController">
    <children>
       <!-- Titolo -->
-      <Label layoutX="14.0" layoutY="14.0" styleClass="label-principale" stylesheets="@style.css" text="Aggiungi ingrediente">
+      <Label layoutX="12.0" layoutY="5.0" styleClass="label-principale" stylesheets="@style.css" text="Aggiungi ingrediente">
          <font>
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
 
       <!-- GridPane con i campi dell'ingrediente -->
-      <GridPane hgap="0.0" layoutX="12.0" layoutY="80.0" prefHeight="205.0" prefWidth="687.0" vgap="9.0">
+      <GridPane hgap="0.0" layoutY="41.0" prefHeight="302.0" prefWidth="900.0" vgap="9.0">
          <columnConstraints>
-            <ColumnConstraints prefWidth="300.0" />
-            <ColumnConstraints prefWidth="240.0" />
+            <ColumnConstraints maxWidth="312.0" minWidth="284.79998779296875" prefWidth="312.0" />
+            <ColumnConstraints maxWidth="254.4000122070313" minWidth="193.60000000000002" prefWidth="238.4000122070313" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="121.5999877929687" prefWidth="850.0" />
          </columnConstraints>
 
          <rowConstraints>
             <RowConstraints prefHeight="52.0" />
             <RowConstraints prefHeight="52.0" />
             <RowConstraints prefHeight="59.0" />
-            <RowConstraints prefHeight="52.0" />
+            <RowConstraints maxHeight="66.39999389648438" minHeight="56.79998779296875" prefHeight="63.199981689453125" />
+            <RowConstraints maxHeight="47.20001220703125" minHeight="10.0" prefHeight="40.800018310546875" />
          </rowConstraints>
 
          <!-- Nome ingrediente -->
@@ -41,7 +43,7 @@
             </font>
          </Label>
 
-         <TextField fx:id="textFieldNome" prefHeight="22.0" prefWidth="240.0" promptText="Inserisci nome" styleClass="text-field" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+         <TextField fx:id="textFieldNome" prefHeight="41.0" prefWidth="211.0" promptText="Inserisci nome" styleClass="text-field" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
          <!-- Unità di misura -->
          <Label styleClass="label-secondaria" stylesheets="@style.css" text="Inserisci l'unita di misura(Kg,gr,ml..ecc):" GridPane.rowIndex="1" />
@@ -52,33 +54,39 @@
          <Label styleClass="label-secondaria" stylesheets="@style.css" text="Calorie per 100grammi:" GridPane.rowIndex="2" />
 
          <TextField fx:id="textFieldCalorie" prefHeight="22.0" prefWidth="240.0" promptText="Calorie" styleClass="text-field" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+   
+            <!-- Categoria merceologica -->
+         <!-- Categoria -->
+         <Label styleClass="label-secondaria" text="Categoria merceologica:" GridPane.rowIndex="3" />
+         <MenuButton fx:id="menuButtonCategorie" mnemonicParsing="false" text="Seleziona categoria" textFill="#873b59" GridPane.columnIndex="1" GridPane.rowIndex="3">
+        
+            <font>
+               <Font name="System Bold" size="13.0" />
+            </font>
+         </MenuButton>
+   
+         <!-- Allergeni -->
+         <Label styleClass="label-secondaria" text="Allergene presente:" GridPane.rowIndex="4" />
+         <MenuButton fx:id="menuButtonAllergeni" mnemonicParsing="false" text="Scegli l'allergene" textFill="#873b59" GridPane.columnIndex="1" GridPane.rowIndex="4">
+           
+            <font>
+               <Font name="System Bold" size="13.0" />
+            </font>
+         </MenuButton>
+         <Label fx:id="erroreAllergene" styleClass="label-errore" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" />
+         <Label fx:id="erroreCategoria" styleClass="label-errore" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+         <Label fx:id="erroreCalorie" styleClass="label-errore" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+         <Label fx:id="erroreUnita" styleClass="label-errore" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+         <Label fx:id="erroreNome" styleClass="label-errore" stylesheets="@style.css" GridPane.columnIndex="2" />
+         <Label fx:id="labelConfermaAllergene" styleClass="label-secondaria" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+         <Label fx:id="labelConfermaCategoria" styleClass="label-secondaria" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="3" />
       </GridPane>
 
-         <!-- Categoria merceologica -->
-      <!-- Categoria -->
-      <Label layoutX="12.0" layoutY="286.0" styleClass="label-secondaria" text="Categoria merceologica:" />
-
-      <!-- Allergeni -->
-      <Label layoutX="684.0" layoutY="80.0" styleClass="label-secondaria" text="Allergeni presenti:" />
-
       <!-- Pulsanti -->
-      <Button fx:id="bottoneSalvaIngrediente" layoutX="660.0" layoutY="430.0" mnemonicParsing="false" onAction="#salvaIngredienteAggiunto" prefHeight="30.0" prefWidth="78.0" styleClass="bottone-principale" stylesheets="@style.css" text="Salva" />
+      <Button fx:id="bottoneSalvaIngrediente" layoutX="687.0" layoutY="414.0" mnemonicParsing="false" onAction="#salvaIngredienteAggiunto" prefHeight="30.0" prefWidth="78.0" styleClass="bottone-principale" stylesheets="@style.css" text="Salva" />
 
-      <Button fx:id="bottoneAnnulla" layoutX="809.0" layoutY="431.0" mnemonicParsing="false" onAction="#annullaAggiunta" styleClass="bottone-principale" stylesheets="@style.css" text="Annulla" />
-      <MenuButton fx:id="menuButtonAllergeni" layoutX="681.0" layoutY="100.0" mnemonicParsing="false" text="Scegli l'allergene" textFill="#873b59">
-        
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </MenuButton>
-      <MenuButton fx:id="menuButtonCategorie" layoutX="313.0" layoutY="290.0" mnemonicParsing="false" text="Scegli la categoria merceologica" textFill="#873b59">
-     
-         <font>
-            <Font name="System Bold" size="13.0" />
-         </font>
-      </MenuButton>
-      <Label fx:id="labelConfermaAllergene" layoutX="666.0" layoutY="144.0" styleClass="label-secondaria" stylesheets="@style.css" />
-      <Label fx:id="labelConfermaCategoria" layoutX="313.0" layoutY="340.0" styleClass="label-secondaria" stylesheets="@style.css" />
+      <Button fx:id="bottoneAnnulla" layoutX="818.0" layoutY="415.0" mnemonicParsing="false" onAction="#annullaAggiunta" styleClass="bottone-principale" stylesheets="@style.css" text="Annulla" />
+      <Label fx:id="labelConfermaIngredienteAggiunto" layoutX="244.0" layoutY="19.0" styleClass="label-successo" stylesheets="@style.css" />
 
    </children>
    <styleClass>

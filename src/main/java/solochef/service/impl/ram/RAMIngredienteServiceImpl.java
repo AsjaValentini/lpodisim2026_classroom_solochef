@@ -4,9 +4,12 @@ package solochef.service.impl.ram;
 import solochef.domain.Ingrediente;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
+import solochef.exception.IngredienteException;
+import solochef.exception.IngredienteNonTrovatoException;
 import solochef.service.IngredienteService;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -17,7 +20,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
     private Integer prossimoId = 1;
 
     @Override
-    public void aggiungiIngrediente(Ingrediente daAggiungere) {
+    public void aggiungiIngrediente(Ingrediente daAggiungere) throws IngredienteException {
 
         validaIngrediente(daAggiungere);
 
@@ -26,7 +29,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
         boolean duplicato = listaIngredienti.stream().anyMatch(i -> i.getNomeIngrediente().equalsIgnoreCase(nome));
 
         if (duplicato) {
-            throw new IllegalArgumentException("Esiste già un ingrediente con questo nome");
+            throw new IngredienteException("Esiste già un ingrediente con questo nome");
         }
 
         daAggiungere.setNomeIngrediente(nome);
@@ -45,72 +48,110 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
      /*Metodo per filtrare gli ingredienti singolarmente per nome categoria e allergene o anche tutti e tre insieme
      verranno mostrati i relativi risultati per il nome ,per la categoria scelta e per gli ingredienti che non hanno l'allergene scelto
      */
-    public  List<Ingrediente> applicaFiltri(String nomeIngrediente, Set<CategoriaMerceologica> categorie, Set<Allergene> allergeni) {
+    public List<Ingrediente> applicaFiltri(String nomeIngrediente, Set<CategoriaMerceologica> categorie, Set<Allergene> allergeni) {
 
 
-            List<Ingrediente> risultati = new ArrayList<>();
+        List<Ingrediente> risultati = new ArrayList<>();
 
-            nomeIngrediente=nomeIngrediente.trim().toLowerCase();
+        nomeIngrediente = nomeIngrediente.trim().toLowerCase();
 
-            boolean nomeAttivo = !nomeIngrediente.isEmpty();
-            boolean categoriaAttiva = categorie != null && !categorie.isEmpty();
-            boolean allergeneAttivo = allergeni != null && !allergeni.isEmpty();
+        boolean nomeAttivo = !nomeIngrediente.isEmpty();
+        boolean categoriaAttiva = categorie != null && !categorie.isEmpty();
+        boolean allergeneAttivo = allergeni != null && !allergeni.isEmpty();
 
-            boolean nessunFiltroAttivo =
-                    !nomeAttivo && !categoriaAttiva && !allergeneAttivo;
+        boolean nessunFiltroAttivo = !nomeAttivo && !categoriaAttiva && !allergeneAttivo;
 
-            for (Ingrediente ingrediente : listaIngredienti) {
+        for (Ingrediente ingrediente : listaIngredienti) {
 
-                boolean nomeCorrisponde = nomeAttivo && ingrediente.getNomeIngrediente().toLowerCase().contains(nomeIngrediente);
+            boolean nomeCorrisponde = nomeAttivo && ingrediente.getNomeIngrediente().toLowerCase().contains(nomeIngrediente);
 
-                boolean categoriaCorrisponde = categoriaAttiva && categorie.contains(ingrediente.getCategoriaMerceologica());
+            boolean categoriaCorrisponde = categoriaAttiva && categorie.contains(ingrediente.getCategoriaMerceologica());
 
-                boolean allergeneCorrisponde = allergeneAttivo && !allergeni.contains(ingrediente.getAllergene());
+            boolean allergeneCorrisponde = allergeneAttivo && !allergeni.contains(ingrediente.getAllergene());
 
-                if (nessunFiltroAttivo || nomeCorrisponde ||
-                        categoriaCorrisponde || allergeneCorrisponde) {
-
-                    risultati.add(ingrediente);
-                }
+            if (nessunFiltroAttivo || nomeCorrisponde || categoriaCorrisponde || allergeneCorrisponde) {
+                risultati.add(ingrediente);
             }
-
-            return risultati;
         }
 
+        return risultati;
+    }
 
-        @Override
-    public void modificaIngrediente(Ingrediente ingrediente) {
 
+    @Override
+    public void modificaIngrediente(Ingrediente ingrediente) throws IngredienteException {
+
+        validaIngrediente(ingrediente);
+
+        String nome = ingrediente.getNomeIngrediente().trim();
+
+        boolean duplicato = listaIngredienti.stream().anyMatch(i -> i.getNomeIngrediente().equalsIgnoreCase(nome) && !i.getId().equals(ingrediente.getId())
+        );
+
+        if (duplicato) {
+            throw new IngredienteException("Esiste già un ingrediente con questo nome");
+        }
+
+        for (Ingrediente daModificare : listaIngredienti) {
+            if (daModificare.getId().equals(ingrediente.getId())) {
+
+                daModificare.setNomeIngrediente(nome);
+                daModificare.setUnitaDiMisura(ingrediente.getUnitaDiMisura());
+                daModificare.setCaloriePerUnita(ingrediente.getCaloriePerUnita());
+                daModificare.setCategoriaMerceologica(ingrediente.getCategoriaMerceologica());
+                daModificare.setAllergene(ingrediente.getAllergene());
+
+                return;
+            }
+        }
+
+        throw new IngredienteNonTrovatoException("Ingrediente non trovato");
     }
     @Override
-    public void rimuoviIngrediente(Integer id) {
+    public void rimuoviIngrediente(Integer id) throws IngredienteNonTrovatoException {
+        Iterator<Ingrediente> iterator = listaIngredienti.iterator();
+        while(iterator.hasNext()){
+            Ingrediente ingrediente = iterator.next();
+            if (ingrediente.getId().equals(id)) {
+                iterator.remove();
+                return;
+            }
+        }
+
+      throw new IngredienteNonTrovatoException("Ingrediente non trovato");
 
 
     }
 
-    private void validaIngrediente(Ingrediente ingrediente) {
 
-        if (ingrediente == null) {throw new IllegalArgumentException("Ingrediente non valido");
-        }
 
-        if (ingrediente.getNomeIngrediente() == null || ingrediente.getNomeIngrediente().trim().isEmpty()|| ingrediente.getNomeIngrediente().matches(".*\\d.*")) {
-            throw new IllegalArgumentException("Il nome è obbligatorio e non può contenere numeri ");
-        }
+    private void validaIngrediente(Ingrediente ingrediente) throws IngredienteException {
+        String nomeIngrediente = ingrediente.getNomeIngrediente();
+        String unitaDiMisura = ingrediente.getUnitaDiMisura();
+        Double caloriePerUnita = ingrediente.getCaloriePerUnita();
+        CategoriaMerceologica categoriaMerceologica = ingrediente.getCategoriaMerceologica();
+        Allergene allergene = ingrediente.getAllergene();
 
-        if (ingrediente.getUnitaDiMisura() == null || ingrediente.getUnitaDiMisura().trim().isEmpty()) {
-            throw new IllegalArgumentException("L'unità di misura è obbligatoria");
-        }
+        if (ingrediente == null) {throw new IngredienteException("Ingrediente non valido");}
 
-        if (ingrediente.getCaloriePerUnita() <= 0 || !Double.isFinite(ingrediente.getCaloriePerUnita())) {
-            throw new IllegalArgumentException("Le calorie devono essere maggiori di zero");
-        }
+        if (nomeIngrediente == null || nomeIngrediente.trim().isEmpty()) {throw new IngredienteException("Il nome è obbligatorio e non può contenere numeri ");}
 
-        if (ingrediente.getCategoriaMerceologica() == null) {
-            throw new IllegalArgumentException("La categoria merceologica è obbligatoria");
-        }
+        //Ciclo per controllare che ci sia almeno una lettera perchè il nome non può essere composto da soli numeri
+        boolean contieneLettere = false;
 
-        if (ingrediente.getAllergene() == null) {
-            throw new IllegalArgumentException("L'allergene è obbligatorio");
+        for (int i = 0; i < nomeIngrediente.length(); i++) {
+            if (Character.isLetter(nomeIngrediente.charAt(i))) {
+                contieneLettere = true;
+            }
         }
+        if (!contieneLettere) {throw new IngredienteException("Il nome deve contenere almeno una lettera");}
+
+        if (unitaDiMisura == null || unitaDiMisura.trim().isEmpty() || unitaDiMisura.matches(".*\\d.*")) {throw new IngredienteException("L'unità di misura è obbligatoria e non può contenere numeri");}
+
+        if (caloriePerUnita <= 0) {throw new IngredienteException("Le calorie devono essere maggiori di zero");}
+
+        if (categoriaMerceologica == null) {throw new IngredienteException("La categoria merceologica è obbligatoria");}
+
+        if (allergene == null) {throw new IngredienteException("L'allergene è obbligatorio");}
     }
 }
