@@ -23,4 +23,6 @@ public interface IngredienteService {
     void modificaIngrediente(Ingrediente ingrediente) throws IngredienteException;
 
     void rimuoviIngrediente(Integer id) throws IngredienteNonTrovatoException;
+
+    public boolean esisteNome(String nome)throws IngredienteException;
 }

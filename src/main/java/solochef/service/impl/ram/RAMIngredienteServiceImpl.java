@@ -28,9 +28,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
 
         boolean duplicato = listaIngredienti.stream().anyMatch(i -> i.getNomeIngrediente().equalsIgnoreCase(nome));
 
-        if (duplicato) {
-            throw new IngredienteException("Esiste già un ingrediente con questo nome");
-        }
+        if (duplicato) {throw new IngredienteException("Esiste già un ingrediente con questo nome");}
 
         daAggiungere.setNomeIngrediente(nome);
         daAggiungere.setId(prossimoId++);
@@ -89,7 +87,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
         );
 
         if (duplicato) {
-            throw new IngredienteException("Esiste già un ingrediente con questo nome");
+            throw new IngredienteException("Esiste gia' un ingrediente con questo nome");
         }
 
         for (Ingrediente daModificare : listaIngredienti) {
@@ -123,6 +121,14 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
 
     }
 
+    public boolean esisteNome(String nome) {
+        for (Ingrediente ingrediente : listaIngredienti) {
+            if (ingrediente.getNomeIngrediente().equals(nome)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 
     private void validaIngrediente(Ingrediente ingrediente) throws IngredienteException {
@@ -150,8 +156,8 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
 
         if (caloriePerUnita <= 0) {throw new IngredienteException("Le calorie devono essere maggiori di zero");}
 
-        if (categoriaMerceologica == null) {throw new IngredienteException("La categoria merceologica è obbligatoria");}
+        if (categoriaMerceologica == null) {throw new IngredienteException("La categoria merceologica e' obbligatoria");}
 
-        if (allergene == null) {throw new IngredienteException("L'allergene è obbligatorio");}
+        if (allergene == null) {throw new IngredienteException("L'allergene e' obbligatorio");}
     }
 }

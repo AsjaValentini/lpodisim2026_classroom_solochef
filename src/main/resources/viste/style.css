@@ -109,6 +109,11 @@
     -fx-padding: 7px;
     -fx-cursor: hand;
 }
+.label-errore-piccola{
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
 
 
 

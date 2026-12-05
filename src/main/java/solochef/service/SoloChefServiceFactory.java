@@ -16,6 +16,8 @@ public abstract class  SoloChefServiceFactory {
         return factory;
     }
 
+    public abstract RicettaService getRicettaService();
+
     public abstract ProfiloUtenteService getProfiloUtenteService();
     public abstract IngredienteService getIngredienteService() ;
     }

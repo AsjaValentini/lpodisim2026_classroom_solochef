@@ -153,6 +153,13 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
             } else {
                 erroreNome.setVisible(false);
             }
+            if(ingredienteService.esisteNome(nome)){
+                erroreNome.setVisible(true);
+                erroreNome.setManaged(true);
+                erroreNome.setText("Questo nome esiste gia',scegline un altro");
+                valido= false;}else{
+                erroreNome.setVisible(false);
+            }
         }
 
 

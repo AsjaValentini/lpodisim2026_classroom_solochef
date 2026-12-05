@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Spinner?>
@@ -19,45 +19,68 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.AggiungiRicettaController">
    <children>
-      <HBox layoutX="5.0" layoutY="3.0" prefHeight="589.0" prefWidth="282.0" styleClass="hbox_stile" stylesheets="@style.css">
+      <HBox layoutX="5.0" layoutY="3.0" prefHeight="590.0" prefWidth="312.0" styleClass="hbox_stile" stylesheets="@style.css">
          <children>
-            <VBox prefHeight="526.0" prefWidth="239.0">
+            <VBox prefHeight="573.0" prefWidth="302.0">
                <children>
                   <Label styleClass="label-secondaria" stylesheets="@style.css" text="Dati Generali" />
                   <Label styleClass="label-secondaria" stylesheets="@style.css" text="Obbligatori: " />
-                  <Separator opacity="0.0" prefHeight="14.0" prefWidth="300.0" />
-                  <VBox prefHeight="60.0" prefWidth="300.0">
+                  <Separator opacity="0.0" prefHeight="6.0" prefWidth="239.0" />
+                  <VBox prefHeight="60.0" prefWidth="199.0">
                      <children>
                         <Label styleClass="label-form" stylesheets="@style.css" text="Inserisci nome ricetta " />
-                        <TextField fx:id="textFieldInserisciNome" prefHeight="11.0" prefWidth="249.0" styleClass="text-field-piccolo" stylesheets="@style.css" />
+                        <TextField fx:id="textFieldInserisciNome" prefHeight="26.0" prefWidth="186.0" styleClass="text-field-piccolo" stylesheets="@style.css" />
                      </children>
                   </VBox>
-                  <Label prefHeight="32.0" prefWidth="208.0" text="errore nome ricetta" />
-                  <Label prefHeight="26.0" prefWidth="219.0" styleClass="label-form" stylesheets="@style.css" text="Scegli la categoria del pasto" />
-                  <ComboBox fx:id="comboBoxScegliCategoria" prefHeight="26.0" prefWidth="310.0" />
-                  <Label prefHeight="42.0" prefWidth="210.0" text=" Campo vuoto" />
-                  <VBox prefHeight="63.0" prefWidth="210.0">
+                  <Label fx:id="labelErroreNomeRicetta" styleClass="label-errore-piccola" stylesheets="@style.css" />
+                  <HBox>
                      <children>
-                        <Label prefHeight="18.0" prefWidth="150.0" styleClass="label-form" stylesheets="@style.css" text="Scegli la difficoltà" />
-                        <ComboBox fx:id="comboBoxScegliDifficolta" prefHeight="26.0" prefWidth="350.0" style="-fx-cursor: hand;" />
+                        <Label prefHeight="26.0" prefWidth="132.0" styleClass="label-form" stylesheets="@style.css" text="Scegli la categoria" />
+                        <Separator opacity="0.0" orientation="VERTICAL" prefHeight="26.0" prefWidth="30.0" />
+                        <Label prefHeight="26.0" prefWidth="134.0" styleClass="label-form" stylesheets="@style.css" text="Scegli la difficoltà" />
                      </children>
-                  </VBox>
-                  <Label text="Campo vuoto" />
-                  <Separator opacity="0.0" prefHeight="41.0" prefWidth="239.0" />
-                  <Label styleClass="label-secondaria" stylesheets="@style.css" text="Campi facoltativi:" />
-                  <Separator opacity="0.0" prefHeight="20.0" prefWidth="239.0" />
+                  </HBox>
+                  <HBox>
+                     <children>
+                        <MenuButton fx:id="menuButtonCategoriaPasto" mnemonicParsing="false" prefHeight="26.0" prefWidth="126.0" text="Categoria" textFill="#873b59">
+
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </MenuButton>
+                        <Separator opacity="0.0" orientation="VERTICAL" prefHeight="26.0" prefWidth="36.0" />
+                        <MenuButton fx:id="menuButtonDifficolta" mnemonicParsing="false" text="Difficolta" textFill="#873b59">
+
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </MenuButton>
+                     </children>
+                  </HBox>
+                  <Label fx:id="labelCategoria" styleClass="label-errore-piccola" stylesheets="@style.css" />
+                  <Label fx:id="labelDifficolta" styleClass="label-errore-piccola" stylesheets="@style.css" />
+                  <Separator opacity="0.0" prefHeight="26.0" prefWidth="294.0" />
+                  <Label prefHeight="34.0" prefWidth="135.0" styleClass="label-secondaria" stylesheets="@style.css" text="Campi facoltativi:" />
                   <Label styleClass="label-form" stylesheets="@style.css" text="Valutazione: da 0 a 10" />
                   <TextField fx:id="textFieldValutazione" styleClass="text-field-piccolo" stylesheets="@style.css" />
-                  <Separator opacity="0.0" prefHeight="33.0" prefWidth="239.0" />
+                  <Separator opacity="0.0" prefHeight="22.0" prefWidth="294.0" />
                   <Label styleClass="label-form" stylesheets="@style.css" text="Ricetta tradizionale o veloce:" />
-                  <ComboBox prefHeight="26.0" prefWidth="214.0" style="-fx-cursor: hand;" />
+                  <ComboBox fx:id="comboBoxTipologia" onAction="#cambiaTipologia" prefHeight="26.0" prefWidth="214.0" promptText="Scegli tipologia" style="-fx-cursor: hand;" />
+                  <Separator opacity="0.0" prefHeight="19.0" prefWidth="294.0" />
+                  <Label fx:id="labelRicettaVeloce" />
+                  <Separator opacity="0.0" prefHeight="16.0" prefWidth="294.0" />
+                  <MenuButton fx:id="menuButtonRegioni" mnemonicParsing="false" prefHeight="26.0" prefWidth="218.0" text="Scegli la regione " textFill="#873b59">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></MenuButton>
+                  <Label fx:id="labelRegione" styleClass="label-errore-piccola" stylesheets="@style.css" />
                </children>
             </VBox>
          </children>
       </HBox>
-      <HBox layoutX="320.0" layoutY="2.0" prefHeight="590.0" prefWidth="330.0" styleClass="hbox_stile" stylesheets="@style.css">
+      <HBox layoutX="320.0" layoutY="2.0" prefHeight="590.0" prefWidth="356.0" styleClass="hbox_stile" stylesheets="@style.css">
          <children>
-            <VBox prefHeight="535.0" prefWidth="312.0">
+            <VBox prefHeight="573.0" prefWidth="354.0">
                <children>
                   <HBox>
                      <children>
@@ -74,11 +97,8 @@
                   <Separator opacity="0.0" prefHeight="8.0" prefWidth="306.0" />
                   <HBox prefHeight="31.0" prefWidth="312.0">
                      <children>
-                        <MenuButton fx:id="menuButtonSelezionaIngrediente" mnemonicParsing="false" prefHeight="26.0" prefWidth="147.0" style="-fx-cursor: hand;" text="Seleziona ingrediente">
-                          <items>
-                            <MenuItem mnemonicParsing="false" text="Action 1" />
-                            <MenuItem mnemonicParsing="false" text="Action 2" />
-                          </items>
+                        <MenuButton fx:id="menuButtonSelezionaIngrediente" mnemonicParsing="false" onAction="#selezionaIngrediente" prefHeight="26.0" prefWidth="147.0" style="-fx-cursor: hand;" text="Seleziona ingrediente">
+                         
                         </MenuButton>
                         <Separator opacity="0.0" orientation="VERTICAL" prefHeight="26.0" prefWidth="33.0" />
                         <TextField fx:id="textFieldQuantita" prefHeight="30.0" prefWidth="137.0" promptText="Scrivi la quantità" styleClass="text-field-piccolo" stylesheets="@style.css">
@@ -95,10 +115,11 @@
                      </VBox.margin>
                   </Button>
                   <Separator opacity="0.0" prefHeight="22.0" prefWidth="306.0" />
-                  <TableView fx:id="tableViewIngredientiRicetta" prefHeight="214.0" prefWidth="306.0">
+                  <TableView fx:id="tableViewIngredientiRicetta" prefHeight="214.0" prefWidth="327.0">
                     <columns>
-                      <TableColumn fx:id="nomeIngredienteRicetta" prefWidth="195.19998168945312" text="Nome Ingrediente" />
-                      <TableColumn fx:id="quantitaIngredienteRicetta" prefWidth="116.00001525878906" text="Quantita'" />
+                      <TableColumn fx:id="nomeIngredienteRicetta" prefWidth="182.40002137422562" text="Nome" />
+                      <TableColumn fx:id="quantitaIngredienteRicetta" prefWidth="98.39997863769531" text="Quantita'" />
+                        <TableColumn fx:id="quantitaIngredienteRicetta1" prefWidth="57.59995117187498" text="elimina" />
                     </columns>
                   </TableView>
                   <Separator opacity="0.0" prefHeight="68.0" prefWidth="312.0" />
@@ -135,7 +156,10 @@
             <ScrollPane fx:id="scrollPanePassaggi" prefHeight="266.0" prefWidth="461.0" />
          </children>
       </VBox>
-      <Button fx:id="bottoneSalvaRicetta" layoutX="1094.0" layoutY="528.0" mnemonicParsing="false" styleClass="bottone-principale" stylesheets="@style.css" text="Salva" />
+      <Button fx:id="bottoneSalvaRicetta" layoutX="1094.0" layoutY="528.0" mnemonicParsing="false" onAction="#salvaRicetta" styleClass="bottone-principale" stylesheets="@style.css" text="Salva">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor></Button>
       <Separator layoutX="1043.0" layoutY="517.0" opacity="0.0" orientation="VERTICAL" prefHeight="60.0" prefWidth="46.0" />
       <Button fx:id="bottoneEliminaRicetta" layoutX="973.0" layoutY="530.0" mnemonicParsing="false" styleClass="bottone-principale" stylesheets="@style.css" text="Elimina" />
    </children>

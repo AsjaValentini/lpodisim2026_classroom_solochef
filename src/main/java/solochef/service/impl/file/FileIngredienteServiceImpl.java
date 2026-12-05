@@ -140,6 +140,12 @@ public class FileIngredienteServiceImpl implements IngredienteService {
 
 
     }
+
+    @Override
+    public boolean esisteNome(String nome) {
+        return false ;
+    }
+
     private void salvaSuFile() throws IngredienteException {
 
         try {
