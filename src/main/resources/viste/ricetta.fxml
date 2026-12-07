@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -146,7 +147,10 @@
             </TableView>
          </children>
       </HBox>
-      <Button fx:id="bottoneAggiungiRicetta" layoutX="209.0" layoutY="274.0" mnemonicParsing="false" onAction="#aggiungiRicettaAction" styleClass="bottone-principale" stylesheets="@style.css" text="Aggiungi ricetta" />
+      <Button fx:id="bottoneAggiungiRicetta" layoutX="209.0" layoutY="274.0" mnemonicParsing="false" onAction="#aggiungiRicettaAction" styleClass="bottone-principale" stylesheets="@style.css" text="Aggiungi ricetta">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor></Button>
 
    </children>
 

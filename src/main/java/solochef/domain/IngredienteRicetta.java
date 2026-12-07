@@ -39,4 +39,7 @@ public class IngredienteRicetta {
     public void setRicetta(RicettaBase ricetta) {
         this.ricetta = ricetta;
     }
+    public String getQuantitaConUnita() {
+        return quantita + " " + ingrediente.getUnitaDiMisura();
+    }
 }

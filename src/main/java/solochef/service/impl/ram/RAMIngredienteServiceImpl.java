@@ -34,6 +34,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
         daAggiungere.setId(prossimoId++);
 
         listaIngredienti.add(daAggiungere);
+        System.out.println("Dopo il salvataggio: " + listaIngredienti.size());
     }
 
     @Override

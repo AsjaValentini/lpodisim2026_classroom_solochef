@@ -1,5 +1,6 @@
 package solochef.domain;
 
+import org.jetbrains.annotations.NotNull;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
 
@@ -7,7 +8,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-public class Ingrediente {
+public class Ingrediente implements Comparable<Ingrediente> {
 
     private Integer id;
     private String nomeIngrediente;
@@ -84,5 +85,15 @@ public class Ingrediente {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    @Override
+    public int compareTo( Ingrediente ingrediente) {
+        return String.CASE_INSENSITIVE_ORDER.compare(this.getNomeIngrediente(),ingrediente.getNomeIngrediente());
+    }
+
+    @Override
+    public String toString() {
+        return "Ingrediente:"+" "+nomeIngrediente;
     }
 }

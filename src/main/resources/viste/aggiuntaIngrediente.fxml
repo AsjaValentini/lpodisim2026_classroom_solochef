@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="950.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.AggiungiIngredienteController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="950.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="solochef.controller.AggiungiIngredienteController">
    <children>
       <!-- Titolo -->
       <Label layoutX="12.0" layoutY="5.0" styleClass="label-principale" stylesheets="@style.css" text="Aggiungi ingrediente">
@@ -21,11 +21,11 @@
       </Label>
 
       <!-- GridPane con i campi dell'ingrediente -->
-      <GridPane hgap="0.0" layoutY="41.0" prefHeight="302.0" prefWidth="900.0" vgap="9.0">
+      <GridPane hgap="0.0" layoutY="41.0" prefHeight="302.0" prefWidth="938.0" vgap="9.0">
          <columnConstraints>
             <ColumnConstraints maxWidth="312.0" minWidth="284.79998779296875" prefWidth="312.0" />
-            <ColumnConstraints maxWidth="254.4000122070313" minWidth="193.60000000000002" prefWidth="238.4000122070313" />
-            <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="121.5999877929687" prefWidth="850.0" />
+            <ColumnConstraints maxWidth="254.4000122070313" minWidth="178.39998779296872" prefWidth="196.80001220703122" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="121.5999877929687" prefWidth="419.1999877929687" />
          </columnConstraints>
 
          <rowConstraints>

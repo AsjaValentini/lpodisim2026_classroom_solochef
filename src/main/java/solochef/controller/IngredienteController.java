@@ -105,19 +105,18 @@ public class IngredienteController implements Initializable, DataInitializable<I
                     }
                 }
         );
-        TabellaUtil.configuraColonnaModifica(colonnaModifica, ingrediente -> {
-            try {
-                ingredienteService.modificaIngrediente((ingrediente));
-            } catch (IngredienteException e) {
-                e.printStackTrace();
-            }
-        });
+        TabellaUtil.configuraColonnaModifica(colonnaModifica, riga ->
+                ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", riga));
 
 
         MenuFiltroGenerale.popolaMenu(bottoneAllergeni, Allergene.values(), allergeniSelezionati, () -> filtraIngredienti());
         MenuFiltroGenerale.popolaMenu(bottoneCategoria, CategoriaMerceologica.values(), categorieSelezionate, () -> filtraIngredienti());
 
 
+    }
+
+    public List<Ingrediente> getIngredienti() {
+        return listaIngredienti;
     }
 
 

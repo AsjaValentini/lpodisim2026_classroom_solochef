@@ -10,14 +10,18 @@ import javafx.util.Duration;
 import solochef.domain.Ingrediente;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
+import solochef.enumerazioni.CategoriaPasto;
 import solochef.exception.IngredienteException;
 import solochef.service.IngredienteService;
 import solochef.service.SoloChefServiceFactory;
 import solochef.util.LabelUtil;
+import solochef.util.MenuFiltroSingolo;
 import solochef.view.ViewDispatcher;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class AggiungiIngredienteController implements Initializable, DataInitializable<Ingrediente> {
@@ -57,65 +61,17 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
     private Allergene allergeneSelezionato;
     private IngredienteService ingredienteService;
     private Ingrediente ingredienteDaModificare;
-
+    private List<CategoriaMerceologica> categorieScelte = new ArrayList<>();
+    private List<Allergene> allergeniScelti = new ArrayList<>();
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         ingredienteService = SoloChefServiceFactory.getInstance().getIngredienteService();
 
-        // Visualizzazione delle categorie merceologiche
-        for (CategoriaMerceologica categoria : CategoriaMerceologica.values()) {
 
-            CheckBox checkBox = new CheckBox(categoria.name());
-            CustomMenuItem sceltaCategoria = new CustomMenuItem(checkBox);
-            sceltaCategoria.setHideOnClick(true);
-
-            checkBox.setOnAction(event -> {
-
-                if (checkBox.isSelected()) {
-
-                    // Deseleziona tutte le altre categorie
-                    for (MenuItem menuItem : menuButtonCategorie.getItems()) {
-                        if (menuItem instanceof CustomMenuItem altraCategoria && altraCategoria.getContent() instanceof CheckBox altraCheckBox && altraCheckBox != checkBox) {
-                            altraCheckBox.setSelected(false);
-                        }
-                    }
-
-                    LabelUtil.seleziona(categoria, valore -> categoriaSelezionata = valore, menuButtonCategorie, labelConfermaCategoria, erroreCategoria, "Categoria selezionata: ");
-
-                } else {
-                    LabelUtil.deseleziona(valore -> categoriaSelezionata = (CategoriaMerceologica) valore, menuButtonCategorie, labelConfermaCategoria, erroreCategoria, "Seleziona categoria", "Devi selezionare una categoria");
-                }
-            });
-
-            menuButtonCategorie.getItems().add(sceltaCategoria);
-        }
+        MenuFiltroSingolo.popolaMenuSingolo(menuButtonCategorie, CategoriaMerceologica.values(), categorieScelte, labelConfermaCategoria, erroreCategoria);
+        MenuFiltroSingolo.popolaMenuSingolo(menuButtonAllergeni, Allergene.values(), allergeniScelti, labelConfermaAllergene, erroreAllergene);
 
 
-        // Visualizzazione degli allergeni
-        for (Allergene allergene : Allergene.values()) {
-
-            CheckBox checkBox = new CheckBox(allergene.name());
-            CustomMenuItem sceltaAllergene = new CustomMenuItem(checkBox);
-            sceltaAllergene.setHideOnClick(true);
-
-            checkBox.setOnAction(event -> {
-
-                if (checkBox.isSelected()) {
-
-                    // Deseleziona tutti gli altri allergeni
-                    for (MenuItem menuItem : menuButtonAllergeni.getItems()) {
-                        if (menuItem instanceof CustomMenuItem altroAllergene && altroAllergene.getContent() instanceof CheckBox altraCheckBox && altraCheckBox != checkBox) {
-                            altraCheckBox.setSelected(false);
-                        }
-                    }
-                    LabelUtil.seleziona(allergene, valore -> allergeneSelezionato = valore, menuButtonAllergeni, labelConfermaAllergene, erroreAllergene, "Allergene selezionato: ");
-                } else {
-                    LabelUtil.deseleziona(valore -> allergeneSelezionato = (Allergene) valore, menuButtonAllergeni, labelConfermaAllergene, erroreAllergene, "Seleziona allergene", "Devi selezionare un allergene");
-                }
-            });
-
-            menuButtonAllergeni.getItems().add(sceltaAllergene);
-        }
     }
 
     @FXML
@@ -133,11 +89,9 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         boolean contieneLettere = false;
 
         if (nome.isEmpty()) {
-
-            erroreNome.setVisible(true);
             erroreNome.setText("Il nome non può essere vuoto");
+            MenuFiltroSingolo.mostra(erroreNome, true);
             valido = false;
-
         } else {
 
             for (int i = 0; i < nome.length(); i++) {
@@ -147,18 +101,15 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
             }
 
             if (!contieneLettere) {
-                erroreNome.setVisible(true);
                 erroreNome.setText("Il nome non può contenere solo numeri");
+                MenuFiltroSingolo.mostra(erroreNome, true);
+                valido = false;
+            } else if ((ingredienteDaModificare == null || !ingredienteDaModificare.getNomeIngrediente().equalsIgnoreCase(nome)) && ingredienteService.esisteNome(nome)) {
+                erroreNome.setText("Questo nome esiste già, scegline un altro");
+                MenuFiltroSingolo.mostra(erroreNome, true);
                 valido = false;
             } else {
-                erroreNome.setVisible(false);
-            }
-            if(ingredienteService.esisteNome(nome)){
-                erroreNome.setVisible(true);
-                erroreNome.setManaged(true);
-                erroreNome.setText("Questo nome esiste gia',scegline un altro");
-                valido= false;}else{
-                erroreNome.setVisible(false);
+                MenuFiltroSingolo.mostra(erroreNome, false);
             }
         }
 
@@ -221,34 +172,29 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
 
 
         // Controllo della categoria
-        if (categoriaSelezionata == null) {
+        // Categoria
+        if (categorieScelte.isEmpty()) {
             erroreCategoria.setText("Devi selezionare una categoria");
-            erroreCategoria.setVisible(true);
-            erroreCategoria.setManaged(true);
-            labelConfermaCategoria.setVisible(false);
+            MenuFiltroSingolo.mostra(erroreCategoria, true);
+            MenuFiltroSingolo.mostra(labelConfermaCategoria, false);
             valido = false;
         } else {
-            erroreCategoria.setText("");
-            erroreCategoria.setVisible(false);
-            erroreCategoria.setManaged(false);
-            labelConfermaCategoria.setVisible(true);
-            labelConfermaCategoria.setText("Categoria scelta:" + categoriaSelezionata.name());
+            MenuFiltroSingolo.mostra(erroreCategoria, false);
         }
-        // Controllo dell'allergene
-        if (allergeneSelezionato == null) {
+
+// Allergene
+        if (allergeniScelti.isEmpty()) {
             erroreAllergene.setText("Devi scegliere un allergene");
-            erroreAllergene.setVisible(true);
-            erroreAllergene.setManaged(true);
+            MenuFiltroSingolo.mostra(erroreAllergene, true);
+            MenuFiltroSingolo.mostra(labelConfermaAllergene, false);
             valido = false;
         } else {
-            erroreAllergene.setText("");
-            erroreAllergene.setVisible(false);
-            erroreAllergene.setManaged(false);
-            labelConfermaAllergene.setVisible(true);
-            labelConfermaAllergene.setText("Allergene scelto:" + allergeneSelezionato.name());
+            MenuFiltroSingolo.mostra(erroreAllergene, false);
         }
 
         if (!valido) {return;}
+        CategoriaMerceologica categoriaSelezionata = categorieScelte.get(0);
+        Allergene allergeneSelezionato = allergeniScelti.get(0);
 
         // Salvataggio dell'ingrediente
         if (ingredienteDaModificare == null) {
@@ -289,7 +235,9 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
 
     @Override
     public void initializeData(Ingrediente ingrediente) {
+
         this.ingredienteDaModificare = ingrediente;
+
 
         if (ingredienteDaModificare != null) {
             // Compilazione dei campi
@@ -297,15 +245,21 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
             textFieldUnita.setText(ingredienteDaModificare.getUnitaDiMisura());
 
             textFieldCalorie.setText(String.valueOf(ingredienteDaModificare.getCaloriePerUnita()));
-            CategoriaMerceologica categoria = ingredienteDaModificare.getCategoriaMerceologica();
-            if (categoria != null) {
-                LabelUtil.seleziona(categoria, valore -> categoriaSelezionata = valore, menuButtonCategorie, labelConfermaCategoria, erroreCategoria, "Categoria selezionata: ");
+            categorieScelte.clear();
+            allergeniScelti.clear();
 
+            CategoriaMerceologica categoriaEsistente = ingredienteDaModificare.getCategoriaMerceologica();
+            if (categoriaEsistente != null) {
+                categorieScelte.add(categoriaEsistente);
+                menuButtonCategorie.setText(categoriaEsistente.name());
+                MenuFiltroSingolo.aggiornaCheckbox(menuButtonCategorie,categoriaEsistente);
             }
-            // Selezione dell'allergene
-            Allergene allergene = ingredienteDaModificare.getAllergene();
-            if (allergene != null) {
-                LabelUtil.seleziona(allergene, valore -> allergeneSelezionato = valore, menuButtonAllergeni, labelConfermaAllergene, erroreAllergene, "Allergene selezionato: ");
+
+            Allergene allergeneEsistente = ingredienteDaModificare.getAllergene();
+            if (allergeneEsistente != null) {
+                allergeniScelti.add(allergeneEsistente);
+                menuButtonAllergeni.setText(allergeneEsistente.name());
+                MenuFiltroSingolo.aggiornaCheckbox(menuButtonAllergeni,allergeneEsistente);
             }
         }
     }
