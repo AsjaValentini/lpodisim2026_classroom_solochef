@@ -7,12 +7,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import solochef.domain.Ingrediente;
 import solochef.domain.IngredienteRicetta;
 import solochef.domain.RicettaBase;
 import solochef.enumerazioni.CategoriaPasto;
-
 import solochef.enumerazioni.Difficolta;
 import solochef.enumerazioni.Regioni;
 import solochef.enumerazioni.TipologiaRicetta;
@@ -29,71 +27,56 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
 
     @FXML
     private Button bottoneAggiungiPassaggio;
-
     @FXML
     private Button bottoneEliminaRicetta;
-
-    @FXML
-    private Button bottoneInserisciIngrediente;
-
     @FXML
     private Button bottoneSalvaRicetta;
-
+    @FXML
+    private Button bottoneInserisciIngrediente;
     @FXML
     private MenuButton menuButtonCategoriaPasto;
-
-
     @FXML
     private MenuButton menuButtonDifficolta;
-
     @FXML
     private ComboBox<Ingrediente> comboBoxSelezionaIngredienti;
-
     @FXML
     private TableColumn<IngredienteRicetta, String> nomeIngredienteRicetta;
-
     @FXML
     private TableColumn<IngredienteRicetta, String> quantitaIngredienteRicetta;
-
     @FXML
     private ScrollPane scrollPanePassaggi;
-
     @FXML
     private Spinner<Integer> spinnerDosi;
-
     @FXML
     private TableView<IngredienteRicetta> tableViewIngredientiRicetta;
     @FXML
     private TableColumn<IngredienteRicetta, Button> colonnaElimina;
-
-
-
+    @FXML
+    private TableColumn<IngredienteRicetta, Button> colonnaModifica;
     @FXML
     private TextField textFieldInserisciNome;
-
     @FXML
     private TextField textFieldQuantita;
-
     @FXML
-    private TextField textFieldValutazione;
-
+    private Spinner<Integer> spinnerValutazione;
     @FXML
     private Label labelRicettaVeloce;
     @FXML
     private Label labelConfermaCategoria;
-
     @FXML
     private Label labelConfermaDifficolta;
-
     @FXML
     private Label labelErroreCategoria;
-
     @FXML
     private Label labelErroreDifficolta;
     @FXML
     private Label labelErroreNomeRicetta;
     @FXML
     private Label labelErroreRegione;
+    @FXML
+    private Label labelErroreIngrediente;
+    @FXML
+    private Label labelErroreQuantita;
     @FXML
     private MenuButton menuButtonRegioni;
     @FXML
@@ -104,11 +87,13 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
     private List<Difficolta> difficolta = new ArrayList<>();
     private List<Regioni> regioneSelezionata= new ArrayList<>();
     private List<TipologiaRicetta> tipologia = new ArrayList<>();
-    private ObservableList<IngredienteRicetta> ingredientiRicetta = FXCollections.observableArrayList();
+    private static ObservableList<IngredienteRicetta> ingredientiRicetta = FXCollections.observableArrayList();
     private List<CategoriaPasto> categoriaPasto;
     private TipologiaRicetta tipologiaSelezionata;
     private RicettaService ricettaService;
     private IngredienteService ingredienteService;
+    private Ingrediente ingrediente;
+    private IngredienteRicetta ingredienteDaModificare;
 
 
 
@@ -117,7 +102,6 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
      //   System.out.println("Prima di configurare la ComboBox: " + ingredienteService.getIngredienti().size());
         ricettaService = SoloChefServiceFactory.getInstance().getRicettaService();
         ingredienteService = SoloChefServiceFactory.getInstance().getIngredienteService();
-
 
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonCategoriaPasto,CategoriaPasto.values(),categoriaSelezionata,labelConfermaCategoria,labelErroreCategoria);
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonDifficolta, Difficolta.values(),difficolta,labelConfermaDifficolta,labelErroreDifficolta);
@@ -130,6 +114,10 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
         labelRicettaVeloce.setManaged(false);
 
        configuraIngredienti();
+       SpinnerValueFactory<Integer> quantitaDose = new SpinnerValueFactory.IntegerSpinnerValueFactory(1,20);
+       spinnerDosi.setValueFactory(quantitaDose);
+       SpinnerValueFactory<Integer> valutazione = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,10);
+       spinnerValutazione.setValueFactory(valutazione);
 
 
 
@@ -140,17 +128,16 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
     private void configuraIngredienti() {
         // Tabella
         tableViewIngredientiRicetta.setItems(ingredientiRicetta);
-        nomeIngredienteRicetta.setCellValueFactory(new PropertyValueFactory<>("nomeIngrediente"));
+        nomeIngredienteRicetta.setCellValueFactory(cella -> new SimpleStringProperty(cella.getValue().getIngrediente().getNomeIngrediente()));
         quantitaIngredienteRicetta.setCellValueFactory(cella -> new SimpleStringProperty(cella.getValue().getQuantitaConUnita()));;
         TabellaUtil.configuraColonnaElimina(colonnaElimina, riga -> ingredientiRicetta.remove(riga));
+        TabellaUtil.configuraColonnaModifica(colonnaModifica,riga->modificaIngrediente(riga));
 
 
         List<Ingrediente> ordinati = new ArrayList<>();
         
         ordinati.addAll(ingredienteService.getIngredienti());
-        for (Ingrediente ingrediente : ordinati) {
-            System.out.println(ingrediente.getNomeIngrediente());
-        }
+        for (Ingrediente ingrediente : ordinati) {System.out.println(ingrediente.getNomeIngrediente());}
         Collections.sort(ordinati);
         comboBoxSelezionaIngredienti.getItems().setAll(ordinati);
         System.out.println("Ingredienti recuperati dopo combo box : " + ordinati.size());
@@ -180,22 +167,61 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
     }
     @FXML
     void immettiIngrediente(ActionEvent event) {
+
+        boolean validazione =true;
         Ingrediente ingrediente = comboBoxSelezionaIngredienti.getValue();
-        if(ingrediente==null){return ;}
+
+        if (ingrediente == null) {
+            MenuFiltroSingolo.mostra(labelErroreIngrediente,true);
+            labelErroreIngrediente.setText("Il nome non puo' essere vuoto");
+            validazione=false;}
+
         String testoQuantita = textFieldQuantita.getText().trim();
 
-        if (testoQuantita.isEmpty()) {return;}
+        if (testoQuantita.isEmpty()) {
+            MenuFiltroSingolo.mostra(labelErroreQuantita,true);
+            labelErroreQuantita.setText("La quantita' non puo' essere vuota");
+             validazione=false;}
+
         double quantita = Double.parseDouble(testoQuantita.replace(",", "."));
 
-        if ( quantita <= 0) {return;}
-        IngredienteRicetta ingredienteRicetta = new IngredienteRicetta(quantita, ingrediente, null);
+        if (quantita <= 0) {
+            MenuFiltroSingolo.mostra(labelErroreQuantita,true);
+            labelErroreQuantita.setText("La quantita' non puo' essere negativa");
+             validazione=false;}
 
-        ingredientiRicetta.add(ingredienteRicetta);
+        if (ingredienteDaModificare != null) {
+            ingredienteDaModificare.setIngrediente(ingrediente);
+            ingredienteDaModificare.setQuantita(quantita);
+            ingredienteDaModificare = null;
+            bottoneInserisciIngrediente.setText("Inserisci ingrediente");
+        } else {
+
+            IngredienteRicetta nuovoIngrediente = new IngredienteRicetta(quantita, ingrediente, null);
+            ingredientiRicetta.add(nuovoIngrediente);
+        }
+
 
         comboBoxSelezionaIngredienti.setValue(null);
         textFieldQuantita.clear();
+
+        tableViewIngredientiRicetta.refresh();
     }
 
+
+    public void modificaIngrediente(IngredienteRicetta riga) {
+
+
+        ingredienteDaModificare = riga;
+
+
+        comboBoxSelezionaIngredienti.setValue(riga.getIngrediente());
+
+        textFieldQuantita.setText(String.valueOf(riga.getQuantita()));
+
+
+        bottoneInserisciIngrediente.setText("Aggiorna ingrediente");
+    }
 
     @FXML
     void salvaRicetta(ActionEvent event) {
@@ -231,7 +257,7 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
             MenuFiltroSingolo.mostra(labelErroreDifficolta, false);
         }
 
-        // Tipologia (obbligatoria) e regione (solo per TRADIZIONALE)
+        // Tipologia tradizionale
         if (tipologiaSelezionata == TipologiaRicetta.TRADIZIONALE) {
             if (regioneSelezionata.isEmpty()) {
                 mostraErrore(labelErroreRegione, "Devi selezionare una regione");
@@ -239,6 +265,7 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
                 validazione = false;
             } else {
                 MenuFiltroSingolo.mostra(labelErroreRegione, false);
+                MenuFiltroSingolo.mostra(labelConfermaRegione,true);
             }
         }
 

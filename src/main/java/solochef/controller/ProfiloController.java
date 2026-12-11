@@ -81,8 +81,7 @@ public class ProfiloController implements Initializable, DataInitializable<Profi
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        SpinnerValueFactory<Integer> valueFactory =
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 20);
+        SpinnerValueFactory<Integer> valueFactory = new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 20);
 
         spinnerNumeroPersone.setValueFactory(valueFactory);
 
@@ -111,34 +110,24 @@ public class ProfiloController implements Initializable, DataInitializable<Profi
             dieteSalvate = new ArrayList<>();
         }
 
-        // Pulisce la griglia e le liste
+
         boxDiete.getChildren().clear();
         checkboxDiete.clear();
         nomiDiete.clear();
         rigaCorrente = 0;
 
-        // Carica esclusivamente le diete dell'enumerazione
-        for (TipoDiDieta dieta : TipoDiDieta.values()) {
+        for (TipoDiDieta dieta : TipoDiDieta.values()) {aggiungiRiga(dieta);}
 
-            aggiungiRiga(dieta);
 
-        }
-
-        // Ripristina le checkbox delle diete già salvate
         for (int i = 0; i < nomiDiete.size(); i++) {
 
             if (dieteSalvate.contains(nomiDiete.get(i))) {
-
                 checkboxDiete.get(i).setSelected(true);
-
             }
         }
-        List<Allergene> allergeniSalvati =
-                profiloUtente.getAllergeneDaEvitare();
+        List<Allergene> allergeniSalvati = profiloUtente.getAllergeneDaEvitare();
 
-        if (allergeniSalvati == null) {
-            allergeniSalvati = new ArrayList<>();
-        }
+        if (allergeniSalvati == null) {allergeniSalvati = new ArrayList<>();}
 
         boxAllergeni.getChildren().clear();
         checkboxAllergeni.clear();
@@ -156,9 +145,8 @@ public class ProfiloController implements Initializable, DataInitializable<Profi
             }
         }
 
-        // CARICAMENTO NUMERO PERSONE
-        spinnerNumeroPersone.getValueFactory()
-                .setValue(profiloUtente.getNumeroPersoneInFamiglia());
+
+        spinnerNumeroPersone.getValueFactory().setValue(profiloUtente.getNumeroPersoneInFamiglia());
     }
 
 

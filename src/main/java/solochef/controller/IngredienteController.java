@@ -105,8 +105,7 @@ public class IngredienteController implements Initializable, DataInitializable<I
                     }
                 }
         );
-        TabellaUtil.configuraColonnaModifica(colonnaModifica, riga ->
-                ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", riga));
+        TabellaUtil.configuraColonnaModifica(colonnaModifica, riga -> ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", riga));
 
 
         MenuFiltroGenerale.popolaMenu(bottoneAllergeni, Allergene.values(), allergeniSelezionati, () -> filtraIngredienti());

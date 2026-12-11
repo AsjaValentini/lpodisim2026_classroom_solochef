@@ -12,6 +12,10 @@ public class IngredienteRicetta {
         this.ricetta = ricetta;
     }
 
+    public IngredienteRicetta() {
+
+    }
+
     public Integer getId() {
         return id;
     }

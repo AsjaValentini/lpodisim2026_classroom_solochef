@@ -93,7 +93,5 @@ public class Ingrediente implements Comparable<Ingrediente> {
     }
 
     @Override
-    public String toString() {
-        return "Ingrediente:"+" "+nomeIngrediente;
-    }
+    public String toString() {return "Ingrediente:"+" "+nomeIngrediente;}
 }

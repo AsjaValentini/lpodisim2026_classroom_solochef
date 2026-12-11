@@ -56,6 +56,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
     private Label erroreAllergene;
     @FXML
     private Label erroreCategoria;
+    private Ingrediente ingrediente;
 
     private CategoriaMerceologica categoriaSelezionata;
     private Allergene allergeneSelezionato;
@@ -63,15 +64,12 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
     private Ingrediente ingredienteDaModificare;
     private List<CategoriaMerceologica> categorieScelte = new ArrayList<>();
     private List<Allergene> allergeniScelti = new ArrayList<>();
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         ingredienteService = SoloChefServiceFactory.getInstance().getIngredienteService();
-
-
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonCategorie, CategoriaMerceologica.values(), categorieScelte, labelConfermaCategoria, erroreCategoria);
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonAllergeni, Allergene.values(), allergeniScelti, labelConfermaAllergene, erroreAllergene);
-
-
     }
 
     @FXML
@@ -220,16 +218,22 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         // Ritorno alla vista principale
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
 
-        pause.setOnFinished(event -> ViewDispatcher.getInstance().renderView("ingrediente", null));
+        pause.setOnFinished(event -> {
+            ViewDispatcher.getInstance().renderView("ingrediente", ingrediente);
+
+        });
 
         pause.play();
 
     }
 
 
+
+
     @FXML
     public void annullaAggiunta(ActionEvent event) {
-        ViewDispatcher.getInstance().renderView("ingrediente", null);
+        ViewDispatcher.getInstance().renderView("ingrediente", ingrediente);
+
     }
 
 
