@@ -6,7 +6,9 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Orientation;
 import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 import solochef.domain.Ingrediente;
 import solochef.domain.IngredienteRicetta;
 import solochef.domain.RicettaBase;
@@ -83,6 +85,8 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
     private ComboBox<TipologiaRicetta> comboBoxTipologia;
     @FXML
     private Label labelConfermaRegione;
+    @FXML
+    private VBox vboxContenitore;
     private List<CategoriaPasto> categoriaSelezionata = new ArrayList<>();
     private List<Difficolta> difficolta = new ArrayList<>();
     private List<Regioni> regioneSelezionata= new ArrayList<>();
@@ -118,6 +122,8 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
        spinnerDosi.setValueFactory(quantitaDose);
        SpinnerValueFactory<Integer> valutazione = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,10);
        spinnerValutazione.setValueFactory(valutazione);
+       scrollPanePassaggi.setStyle("-fx-background-color: white");
+       vboxContenitore.setStyle("-fx-background-color: white");
 
 
 
@@ -278,6 +284,34 @@ public class AggiungiRicettaController implements Initializable,DataInitializabl
     private void mostraErrore(Label label, String messaggio) {
         label.setText(messaggio);
         MenuFiltroSingolo.mostra(label, true);
+    }
+
+
+    int passaggi=0;
+    @FXML
+    void aggiungiPassaggio(ActionEvent event){
+        Label label = new Label();
+        label.setText("Passaggio"+ " "+ passaggi);
+        label.getStyleClass().add("label-secondaria");
+
+        TextField nomePassaggio = new TextField();
+        nomePassaggio.setPromptText("Scrivi il nome del passaggio");
+
+
+        TextArea procedimento = new TextArea();
+        procedimento.setWrapText(true);
+        procedimento.setPromptText("Scrivi il procedimento");
+        Button bottoneElimina = new Button();
+        bottoneElimina.setText("Elimina");
+        bottoneElimina.getStyleClass().add("bottone-secondario");
+
+
+        TextField minutiPerPassaggio = new TextField();
+        minutiPerPassaggio.setPromptText("Scrivi i minuti per eseguire questo passaggio");
+        vboxContenitore.getChildren().addAll(label,nomePassaggio,procedimento,minutiPerPassaggio,bottoneElimina);
+        vboxContenitore.setSpacing(10);
+        passaggi++;
+
     }
 
 
