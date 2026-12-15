@@ -11,6 +11,7 @@ import solochef.domain.Ingrediente;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
 import solochef.enumerazioni.CategoriaPasto;
+import solochef.enumerazioni.UnitaDiMisura;
 import solochef.exception.IngredienteException;
 import solochef.service.IngredienteService;
 import solochef.service.SoloChefServiceFactory;
@@ -29,7 +30,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
     @FXML
     private TextField textFieldNome;
     @FXML
-    private TextField textFieldUnita;
+    private ComboBox<UnitaDiMisura> comboBoxUnitaDiMisura;
     @FXML
     private TextField textFieldCalorie;
     @FXML
@@ -58,18 +59,24 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
     private Label erroreCategoria;
     private Ingrediente ingrediente;
 
-    private CategoriaMerceologica categoriaSelezionata;
-    private Allergene allergeneSelezionato;
     private IngredienteService ingredienteService;
     private Ingrediente ingredienteDaModificare;
     private List<CategoriaMerceologica> categorieScelte = new ArrayList<>();
     private List<Allergene> allergeniScelti = new ArrayList<>();
+    private ViewDispatcher dispatcher;
+
+    public AggiungiIngredienteController() {
+        dispatcher = ViewDispatcher.getInstance();
+        SoloChefServiceFactory factory = SoloChefServiceFactory.getInstance();
+        ingredienteService = factory.getIngredienteService();
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        ingredienteService = SoloChefServiceFactory.getInstance().getIngredienteService();
+
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonCategorie, CategoriaMerceologica.values(), categorieScelte, labelConfermaCategoria, erroreCategoria);
         MenuFiltroSingolo.popolaMenuSingolo(menuButtonAllergeni, Allergene.values(), allergeniScelti, labelConfermaAllergene, erroreAllergene);
+        comboBoxUnitaDiMisura.getItems().setAll(UnitaDiMisura.values());
     }
 
     @FXML
@@ -79,7 +86,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         boolean valido = true;
 
         String nome = textFieldNome.getText().trim();
-        String unita = textFieldUnita.getText().trim();
+        UnitaDiMisura unitaDiMisura = comboBoxUnitaDiMisura.getValue();
         String controllocalorie = textFieldCalorie.getText().trim();
 
 
@@ -102,7 +109,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
                 erroreNome.setText("Il nome non può contenere solo numeri");
                 MenuFiltroSingolo.mostra(erroreNome, true);
                 valido = false;
-            } else if ((ingredienteDaModificare == null || !ingredienteDaModificare.getNomeIngrediente().equalsIgnoreCase(nome)) && ingredienteService.esisteNome(nome)) {
+            } else if ((ingredienteDaModificare.getId() == null || !ingredienteDaModificare.getNomeIngrediente().equalsIgnoreCase(nome)) && ingredienteService.esisteNome(nome)) {
                 erroreNome.setText("Questo nome esiste già, scegline un altro");
                 MenuFiltroSingolo.mostra(erroreNome, true);
                 valido = false;
@@ -114,20 +121,13 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
 
         //L'unità di misura può avere solo lettere,non numeri,e non deve essere vuota altrimenti comparirà una label indicando l'errore
         // Controllo unità
-        if (unita.isEmpty()) {
-            erroreUnita.setText("L'unità non può essere vuota");
-            erroreUnita.setVisible(true);
-            erroreUnita.setManaged(true);
-            valido = false;
-
-        } else if (unita.matches(".*\\d.*")) {
-            erroreUnita.setText("L'unità non può contenere numeri");
+        if (unitaDiMisura ==null) {
+            erroreUnita.setText("Seleziona l'unità di misura");
             erroreUnita.setVisible(true);
             erroreUnita.setManaged(true);
             valido = false;
 
         } else {
-
             erroreUnita.setText("");
             erroreUnita.setVisible(false);
             erroreUnita.setManaged(false);
@@ -195,9 +195,9 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         Allergene allergeneSelezionato = allergeniScelti.get(0);
 
         // Salvataggio dell'ingrediente
-        if (ingredienteDaModificare == null) {
+        if (ingredienteDaModificare.getId() == null) {
             // Modalità aggiunta
-            Ingrediente daAggiungere = new Ingrediente(nome, unita, calorie, categoriaSelezionata, allergeneSelezionato);
+            Ingrediente daAggiungere = new Ingrediente(nome, unitaDiMisura, calorie, categoriaSelezionata, allergeneSelezionato);
             ingredienteService.aggiungiIngrediente(daAggiungere);
             labelConfermaIngredienteAggiunto.setText("Ingrediente aggiunto con successo " + nome);
 
@@ -205,7 +205,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
 
             // Modalità modifica
             ingredienteDaModificare.setNomeIngrediente(nome);
-            ingredienteDaModificare.setUnitaDiMisura(unita);
+            ingredienteDaModificare.setUnitaDiMisura(unitaDiMisura);
             ingredienteDaModificare.setCaloriePerUnita(calorie);
             ingredienteDaModificare.setCategoriaMerceologica(categoriaSelezionata);
             ingredienteDaModificare.setAllergene(allergeneSelezionato);
@@ -218,10 +218,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         // Ritorno alla vista principale
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
 
-        pause.setOnFinished(event -> {
-            ViewDispatcher.getInstance().renderView("ingrediente", ingrediente);
-
-        });
+        pause.setOnFinished(event -> {dispatcher.renderView("ingrediente", ingrediente);});
 
         pause.play();
 
@@ -232,7 +229,7 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
 
     @FXML
     public void annullaAggiunta(ActionEvent event) {
-        ViewDispatcher.getInstance().renderView("ingrediente", ingrediente);
+        dispatcher.renderView("ingrediente", ingrediente);
 
     }
 
@@ -243,10 +240,11 @@ public class AggiungiIngredienteController implements Initializable, DataInitial
         this.ingredienteDaModificare = ingrediente;
 
 
-        if (ingredienteDaModificare != null) {
+        if (ingredienteDaModificare.getId() != null) {
             // Compilazione dei campi
             textFieldNome.setText(ingredienteDaModificare.getNomeIngrediente());
-            textFieldUnita.setText(ingredienteDaModificare.getUnitaDiMisura());
+            UnitaDiMisura unitaDiMisuraEsistente = ingredienteDaModificare.getUnitaDiMisura();
+            if (unitaDiMisuraEsistente != null) {comboBoxUnitaDiMisura.setValue(unitaDiMisuraEsistente);}
 
             textFieldCalorie.setText(String.valueOf(ingredienteDaModificare.getCaloriePerUnita()));
             categorieScelte.clear();

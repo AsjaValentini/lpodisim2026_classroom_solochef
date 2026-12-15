@@ -31,4 +31,9 @@ public class FileRicettaServiceImpl implements RicettaService {
     public boolean esisteRicetta(String nomeRicetta) {
         return false;
     }
+
+    @Override
+    public double calcolaCalorieTotali(RicettaBase ricetta) {
+        return 0;
+    }
 }

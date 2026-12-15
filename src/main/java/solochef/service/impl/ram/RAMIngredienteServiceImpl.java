@@ -4,6 +4,7 @@ package solochef.service.impl.ram;
 import solochef.domain.Ingrediente;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
+import solochef.enumerazioni.UnitaDiMisura;
 import solochef.exception.IngredienteException;
 import solochef.exception.IngredienteNonTrovatoException;
 import solochef.service.IngredienteService;
@@ -84,8 +85,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
 
         String nome = ingrediente.getNomeIngrediente().trim();
 
-        boolean duplicato = listaIngredienti.stream().anyMatch(i -> i.getNomeIngrediente().equalsIgnoreCase(nome) && !i.getId().equals(ingrediente.getId())
-        );
+        boolean duplicato = listaIngredienti.stream().anyMatch(i -> i.getNomeIngrediente().equalsIgnoreCase(nome) && !i.getId().equals(ingrediente.getId()));
 
         if (duplicato) {
             throw new IngredienteException("Esiste gia' un ingrediente con questo nome");
@@ -133,13 +133,15 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
 
 
     private void validaIngrediente(Ingrediente ingrediente) throws IngredienteException {
+        if (ingrediente == null) {throw new IngredienteException("Ingrediente non valido");}
+
         String nomeIngrediente = ingrediente.getNomeIngrediente();
-        String unitaDiMisura = ingrediente.getUnitaDiMisura();
-        Double caloriePerUnita = ingrediente.getCaloriePerUnita();
+        UnitaDiMisura unitaDiMisura = ingrediente.getUnitaDiMisura();
+        double caloriePerUnita = ingrediente.getCaloriePerUnita();
         CategoriaMerceologica categoriaMerceologica = ingrediente.getCategoriaMerceologica();
         Allergene allergene = ingrediente.getAllergene();
 
-        if (ingrediente == null) {throw new IngredienteException("Ingrediente non valido");}
+
 
         if (nomeIngrediente == null || nomeIngrediente.trim().isEmpty()) {throw new IngredienteException("Il nome è obbligatorio e non può contenere numeri ");}
 
@@ -153,7 +155,7 @@ public class RAMIngredienteServiceImpl implements IngredienteService {
         }
         if (!contieneLettere) {throw new IngredienteException("Il nome deve contenere almeno una lettera");}
 
-        if (unitaDiMisura == null || unitaDiMisura.trim().isEmpty() || unitaDiMisura.matches(".*\\d.*")) {throw new IngredienteException("L'unità di misura è obbligatoria e non può contenere numeri");}
+        if (unitaDiMisura == null) {throw new IngredienteException("L'unità di misura è obbligatoria");}
 
         if (caloriePerUnita <= 0) {throw new IngredienteException("Le calorie devono essere maggiori di zero");}
 

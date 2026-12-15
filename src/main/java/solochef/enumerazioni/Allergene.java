@@ -9,5 +9,7 @@ public enum Allergene {
     FRUTTA_A_GUSCIO,
     NICHEL,
     SENAPE,
-    NESSUN_ALLERGENE
+    NESSUN_ALLERGENE;
+
+
 }

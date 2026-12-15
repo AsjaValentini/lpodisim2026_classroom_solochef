@@ -51,7 +51,6 @@ public class RAMRicettaServiceImpl implements RicettaService {
         CategoriaPasto categoriaPasto = ricetta.getCategoriaPasto();
         Difficolta difficolta = ricetta.getDifficolta();
         int valutazione = ricetta.getValutazione();
-        int tempoDiOgniPasso = ricetta.getTempoDiOgniPasso();
         int tempoTotale = ricetta.getTempoPreparazioneTotale();
         List<PassoDiPreparazione> passi = ricetta.getPassi();
         int numeroPorzioni = ricetta.getNumeroPorzioni();
@@ -63,7 +62,6 @@ public class RAMRicettaServiceImpl implements RicettaService {
 
         if(categoriaPasto==null){throw  new RicettaException("La categoria pasto non puo' essere vuota");}
         if(difficolta == null){throw  new RicettaException("La difficolta' non puo' essere vuota");}
-        if(tempoDiOgniPasso <=0){throw new RicettaException(("Il tempo di ogni passo non puo' essere negativo"));}
         if(tempoTotale <= 0){throw  new RicettaException("Il tempo totale non puo' essere negativo");}
         if(valutazione<0){throw  new RicettaException("La valutazione non puo' essere negativa");}
         if(numeroPorzioni<0){throw new RicettaException("Il numero di porzioni non puo' essere negativo");}
@@ -82,6 +80,45 @@ public class RAMRicettaServiceImpl implements RicettaService {
             }
         }
         return false;
+    }
+
+    @Override
+    public double calcolaCalorieTotali(RicettaBase ricetta) {
+        double totale = 0;
+
+        if (ricetta != null && ricetta.getIngredienti() != null) {
+            for (IngredienteRicetta ingredienteRicetta : ricetta.getIngredienti()) {
+                totale += calcolaCalorieIngrediente(ingredienteRicetta);
+            }
+        }
+
+        return totale;
+    }
+
+    private double calcolaCalorieIngrediente(IngredienteRicetta ingredienteRicetta) {
+        double quantita = ingredienteRicetta.getQuantita();
+        double quantitaInGrammi = 0;
+
+        switch (ingredienteRicetta.getIngrediente().getUnitaDiMisura()) {
+            case GRAMMI:
+                quantitaInGrammi = quantita;
+                break;
+
+            case CHILOGRAMMI:
+                quantitaInGrammi = quantita * 1000;
+                break;
+
+            case MILLILITRI:
+                quantitaInGrammi = quantita;
+                break;
+
+            case LITRI:
+                quantitaInGrammi = quantita * 1000;
+                break;
+        }
+
+        return (quantitaInGrammi *
+                ingredienteRicetta.getIngrediente().getCaloriePerUnita()) / 100;
     }
 
 

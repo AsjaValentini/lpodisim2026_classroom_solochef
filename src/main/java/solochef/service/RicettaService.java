@@ -15,5 +15,6 @@ public interface RicettaService {
     public List<RicettaBase> getRicette();
 
     public boolean esisteRicetta(String nomeRicetta);
+    public double calcolaCalorieTotali(RicettaBase ricetta);
 
 }

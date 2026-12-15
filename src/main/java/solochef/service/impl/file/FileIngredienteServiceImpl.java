@@ -4,6 +4,7 @@ package solochef.service.impl.file;
 import solochef.domain.Ingrediente;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
+import solochef.enumerazioni.UnitaDiMisura;
 import solochef.exception.IngredienteException;
 import solochef.exception.IngredienteNonTrovatoException;
 import solochef.service.IngredienteService;
@@ -160,7 +161,7 @@ public class FileIngredienteServiceImpl implements IngredienteService {
 
     private void validaIngrediente(Ingrediente ingrediente) throws IngredienteException {
         String nomeIngrediente = ingrediente.getNomeIngrediente();
-        String unitaDiMisura = ingrediente.getUnitaDiMisura();
+        UnitaDiMisura unitaDiMisura = ingrediente.getUnitaDiMisura();
         Double caloriePerUnita = ingrediente.getCaloriePerUnita();
         CategoriaMerceologica categoriaMerceologica = ingrediente.getCategoriaMerceologica();
         Allergene allergene = ingrediente.getAllergene();
@@ -179,7 +180,7 @@ public class FileIngredienteServiceImpl implements IngredienteService {
         }
         if (!contieneLettere) {throw new IngredienteException("Il nome deve contenere almeno una lettera");}
 
-        if (unitaDiMisura == null || unitaDiMisura.trim().isEmpty() || unitaDiMisura.matches(".*\\d.*")) {throw new IngredienteException("L'unità di misura è obbligatoria e non può contenere numeri");}
+        if (unitaDiMisura == null) {throw new IngredienteException("L'unità di misura non puo' essere vuota");}
 
         if (caloriePerUnita <= 0) {throw new IngredienteException("Le calorie devono essere maggiori di zero");}
 

@@ -185,6 +185,7 @@
                <content>
                   <VBox fx:id="vboxContenitore" prefHeight="439.0" prefWidth="493.0" />
                </content></ScrollPane>
+            <Label fx:id="labelErroreProcedimento" styleClass="label-errore-piccola" stylesheets="@style.css" />
          </children>
       </VBox>
       <Button fx:id="bottoneSalvaRicetta" layoutX="1094.0" layoutY="528.0" mnemonicParsing="false" onAction="#salvaRicetta" styleClass="bottone-principale" stylesheets="@style.css" text="Salva">

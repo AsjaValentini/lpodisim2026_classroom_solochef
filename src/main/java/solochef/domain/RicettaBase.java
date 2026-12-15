@@ -2,6 +2,7 @@ package solochef.domain;
 
 import solochef.enumerazioni.CategoriaPasto;
 import solochef.enumerazioni.Difficolta;
+import solochef.enumerazioni.TipologiaRicetta;
 
 import java.util.List;
 import java.util.Objects;
@@ -13,25 +14,26 @@ public abstract class RicettaBase {
     private List<IngredienteRicetta> ingredienti;
     private int tempoPreparazioneTotale;
 
-    private int tempoDiOgniPasso;
-
     private int numeroPorzioni;
 
     private int valutazione;
     private CategoriaPasto categoriaPasto;
     private Difficolta difficolta;
     private List<PassoDiPreparazione> passi;
+    private TipologiaRicetta tipologiaRicetta;
+    public RicettaBase() {
+    }
 
-    public RicettaBase(String titolo,  int tempoPreparazioneTotale, int tempoDiOgniPasso, int numeroPorzioni, int valutazione, CategoriaPasto categoriaPasto, Difficolta difficolta, List<PassoDiPreparazione> passi,List<IngredienteRicetta> ingredienti) {
+    public RicettaBase(String titolo, List<IngredienteRicetta> ingredienti, int tempoPreparazioneTotale, int numeroPorzioni, int valutazione, CategoriaPasto categoriaPasto, Difficolta difficolta, List<PassoDiPreparazione> passi, TipologiaRicetta tipologiaRicetta) {
         this.titolo = titolo;
+        this.ingredienti = ingredienti;
         this.tempoPreparazioneTotale = tempoPreparazioneTotale;
-        this.tempoDiOgniPasso = tempoDiOgniPasso;
         this.numeroPorzioni = numeroPorzioni;
         this.valutazione = valutazione;
         this.categoriaPasto = categoriaPasto;
         this.difficolta = difficolta;
         this.passi = passi;
-        this.ingredienti=ingredienti;
+        this.tipologiaRicetta = tipologiaRicetta;
     }
 
     public Integer getId() {
@@ -59,13 +61,7 @@ public abstract class RicettaBase {
         this.tempoPreparazioneTotale = tempoPreparazioneTotale;
     }
 
-    public int getTempoDiOgniPasso() {
-        return tempoDiOgniPasso;
-    }
 
-    public void setTempoDiOgniPasso(int tempoCottura) {
-        this.tempoDiOgniPasso = tempoCottura;
-    }
 
     public int getNumeroPorzioni() {
         return numeroPorzioni;
@@ -115,6 +111,14 @@ public abstract class RicettaBase {
         this.ingredienti = ingredienti;
     }
 
+    public TipologiaRicetta getTipologiaRicetta() {
+        return tipologiaRicetta;
+    }
+
+    public void setTipologiaRicetta(TipologiaRicetta tipologiaRicetta) {
+        this.tipologiaRicetta = tipologiaRicetta;
+    }
+
     @Override
     public boolean equals(Object object) {
         if (this == object) return true;
@@ -128,4 +132,5 @@ public abstract class RicettaBase {
     public int hashCode() {
         return Objects.hash(titolo);
     }
+
 }

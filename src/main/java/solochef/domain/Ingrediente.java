@@ -3,6 +3,7 @@ package solochef.domain;
 import org.jetbrains.annotations.NotNull;
 import solochef.enumerazioni.Allergene;
 import solochef.enumerazioni.CategoriaMerceologica;
+import solochef.enumerazioni.UnitaDiMisura;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -12,16 +13,15 @@ public class Ingrediente implements Comparable<Ingrediente> {
 
     private Integer id;
     private String nomeIngrediente;
-    private String unitaDiMisura;
+    private UnitaDiMisura unitaDiMisura;
     private double caloriePerUnita;
     private CategoriaMerceologica categoriaMerceologica;
     private Allergene allergene;
 
-    public Integer getId() {
-        return id;
+    public Ingrediente() {
     }
 
-    public Ingrediente(String nomeIngrediente, String unitaDiMisura, double caloriePerUnita, CategoriaMerceologica categoriaMerceologica, Allergene allergene) {
+    public Ingrediente(String nomeIngrediente, UnitaDiMisura unitaDiMisura, double caloriePerUnita, CategoriaMerceologica categoriaMerceologica, Allergene allergene) {
         this.nomeIngrediente = nomeIngrediente;
         this.unitaDiMisura = unitaDiMisura;
         this.caloriePerUnita = caloriePerUnita;
@@ -37,11 +37,11 @@ public class Ingrediente implements Comparable<Ingrediente> {
         this.nomeIngrediente = nomeIngrediente;
     }
 
-    public String getUnitaDiMisura() {
+    public UnitaDiMisura getUnitaDiMisura() {
         return unitaDiMisura;
     }
 
-    public void setUnitaDiMisura(String unitaDiMisura) {
+    public void setUnitaDiMisura(UnitaDiMisura unitaDiMisura) {
         this.unitaDiMisura = unitaDiMisura;
     }
 
@@ -86,6 +86,10 @@ public class Ingrediente implements Comparable<Ingrediente> {
     public void setId(Integer id) {
         this.id = id;
     }
+    public Integer getId() {
+        return id;
+    }
+
 
     @Override
     public int compareTo( Ingrediente ingrediente) {

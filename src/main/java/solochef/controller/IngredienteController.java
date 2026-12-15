@@ -61,10 +61,24 @@ public class IngredienteController implements Initializable, DataInitializable<I
     private List<CategoriaMerceologica> categorieSelezionate = new ArrayList<>();
     private List<Allergene> allergeniSelezionati = new ArrayList<>();
     private Ingrediente ingrediente;
+    private ViewDispatcher dispatcher;
+
+
+
+    public IngredienteController() {
+        dispatcher = ViewDispatcher.getInstance();
+
+        SoloChefServiceFactory factory = SoloChefServiceFactory.getInstance();
+
+        ingredienteService = factory.getIngredienteService();
+    }
 
 
     @FXML
-    void aggiungiIngrediente(ActionEvent event) {ViewDispatcher.getInstance().renderView("aggiuntaIngrediente", ingrediente);}
+    void aggiungiIngrediente(ActionEvent event) {
+        Ingrediente nuovoIngrediente = new Ingrediente();
+        dispatcher.renderView("aggiuntaIngrediente", nuovoIngrediente);
+    }
 
     @FXML
     void cercaIngrediente(ActionEvent event) {
@@ -85,7 +99,6 @@ public class IngredienteController implements Initializable, DataInitializable<I
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        ingredienteService = SoloChefServiceFactory.getInstance().getIngredienteService();
 
         //riempire le colonne
         tabellaIngredienti.setItems(listaIngredienti);

@@ -131,18 +131,18 @@
       <Label layoutX="14.0" layoutY="275.0" styleClass="label-principale" stylesheets="@style.css" text="Gestsci le tue ricette!" />
       <HBox layoutX="2.0" layoutY="311.0" prefHeight="274.0" prefWidth="1194.0" styleClass="hbox_stile" stylesheets="@style.css">
          <children>
-            <TableView fx:id="tableViewRicette" prefHeight="197.0" prefWidth="1123.0">
+            <TableView fx:id="tableViewRicette" prefHeight="257.0" prefWidth="1185.0">
               <columns>
-                <TableColumn fx:id="colonnaNome" prefWidth="168.80001240968704" text="Nome ricetta" />
-                <TableColumn fx:id="colonnaCategoria" prefWidth="117.60000610351562" text="Categoria" />
-                  <TableColumn fx:id="colonnaDifficolta" prefWidth="110.4000244140625" text="Difficolta'" />
-                  <TableColumn fx:id="colonnaTempoTotale" prefWidth="108.0" text="Tempo totale" />
-                  <TableColumn fx:id="colonnaCalorieTotali" prefWidth="128.0" text="Calorie totali" />
-                  <TableColumn fx:id="colonnaValutazione" prefWidth="115.2000732421875" text="Valutazione" />
-                  <TableColumn fx:id="coonnaAllergeni" prefWidth="135.20001220703125" text="Allergeni" />
-                  <TableColumn fx:id="colonnaApriRicetta" prefWidth="96.79998779296875" text="Apri Ricetta" />
-                  <TableColumn fx:id="colonnaModificaRicetta" prefWidth="74.40008544921875" text="Modifica" />
-                  <TableColumn fx:id="colonnaEliminaRicetta" prefWidth="71.2000732421875" text="Elimina" />
+                <TableColumn fx:id="colonnaNome" prefWidth="183.1999757885933" text="Nome ricetta" />
+                <TableColumn fx:id="colonnaCategoria" prefWidth="134.40005493164062" text="Categoria" />
+                  <TableColumn fx:id="colonnaDifficolta" prefWidth="115.20001220703125" text="Difficolta'" />
+                  <TableColumn fx:id="colonnaTempoTotale" prefWidth="115.20001220703125" text="Tempo totale" />
+                  <TableColumn fx:id="colonnaCalorieTotali" prefWidth="132.0" text="Calorie totali" />
+                  <TableColumn fx:id="colonnaValutazione" text="Valutazione" />
+                  <TableColumn fx:id="colonnaAllergeni" prefWidth="166.4000244140625" text="Allergeni" />
+                  <TableColumn fx:id="colonnaApriRicetta" prefWidth="85.59991455078125" text="Apri Ricetta" />
+                  <TableColumn fx:id="colonnaModificaRicetta" prefWidth="89.59991455078125" text="Modifica" />
+                  <TableColumn fx:id="colonnaEliminaRicetta" prefWidth="76.0" text="Elimina" />
               </columns>
             </TableView>
          </children>

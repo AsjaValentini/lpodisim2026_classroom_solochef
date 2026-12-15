@@ -46,4 +46,5 @@ public class IngredienteRicetta {
     public String getQuantitaConUnita() {
         return quantita + " " + ingrediente.getUnitaDiMisura();
     }
+
 }
